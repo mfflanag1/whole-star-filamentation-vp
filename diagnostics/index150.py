@@ -4,7 +4,7 @@ from pathlib import Path
 from fractions import Fraction as F
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'verify/inputs'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from profile_arb import Profile, B, one, cover, check, ctx
 
 P = Profile(150)

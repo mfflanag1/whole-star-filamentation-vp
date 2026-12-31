@@ -1,4 +1,4 @@
-"""C3. Interval checks for the exterior sign, plus independent local identities.
+"""Interval checks for the k=2 exterior sign, plus independent local identities.
 Use python-flint 0.9.0, with -B. No output files or trajectory integrations.
 """
 import sys
@@ -7,7 +7,7 @@ from hashlib import sha256
 from fractions import Fraction as F
 
 root = Path(__file__).resolve().parent
-source = root.parent / "verify/inputs/profile_arb.py"
+source = root / "profile_arb.py"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(source.parent))
 from profile_arb import Profile, B, one, cover, check, ctx

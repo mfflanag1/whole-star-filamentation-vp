@@ -2,32 +2,40 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs,microtype}
 \usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,
+  pdftitle={A conditional exit-or-filamentation alternative for spherical perturbations of isotropic polytropes},
+  pdfauthor={Max Flanagan}]{hyperref}
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
 \newcommand{\dd}{\,d}
 \newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
 \setlength{\emergencystretch}{3em}
-\title{All-time whole-star filamentation in\\ self-gravitating polytropes}
-\author{Max Flanagan}
+\title{A conditional exit-or-filamentation alternative\\ for spherical perturbations of isotropic polytropes}
+\author{Max Flanagan\thanks{Email: \texttt{maxwell.flanagan@gmail.com}}}
 \date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study spherical classical perturbations of compact gravitational
-Vlasov--Poisson equilibria. Subject to a radial spectral exclusion
-and explicit one-dimensional profile bounds, every nonstationary
-launch in the classes below either leaves a prescribed phase box
-in finite time or develops phase gradients at least of order
-$\sqrt t$ at all sufficiently large times. At kinetic index two the
-result allows arbitrary orbital means on any fixed regular occupied
-patch. At both two and three halves it includes canonical
-deformations of the whole star. The proof measures energy above a
-sorted equilibrium and differentiates material areas in angular
-momentum. A second functional on radial trajectories controls the
-boundary term. The conclusion concerns fine structure in phase
-space and leaves convergence of the gravitational force open.
+We study small spherically symmetric $C^1$ perturbations of the compactly supported isotropic
+polytropes $f_*=a_*(e_c-E_*)_+^k$, $k=2$ and $k=3/2$, for the gravitational Vlasov--Poisson system. We
+assume one hypothesis that we do not prove: the linearized operator has no nonzero purely imaginary
+eigenvalue on spherical perturbations. Under this hypothesis, every small nonstationary perturbation
+in two classes either leaves a prescribed compact set of phase space in finite time or satisfies
+$\|\nabla_{x,v}f(t)\|_\infty\ge c\sqrt t$ for all large $t$. The first class consists of equal-mass
+perturbations supported on a fixed compact set of stellar orbits away from the radial, circular and
+cutoff orbits, with an additional condition when $k=3/2$. The second consists of the canonical
+deformations $f_*\circ\Phi^{-1}$ of the whole star that preserve angular momentum. The constant $c>0$
+depends on the energy defect of the datum relative to a nearby equimeasurable equilibrium. The proof
+differentiates areas enclosed by material contours in the angular momentum. The one-dimensional
+inequalities for the Lane--Emden profile that it uses are verified by interval arithmetic. We do not
+prove that solutions stay in the compact set, and we leave the convergence of the gravitational field open.
+
+\medskip
+\noindent\textbf{MSC 2020:} 35Q83, 85A05, 35B40, 35B35. \quad
+\textbf{Keywords:} gravitational Vlasov--Poisson system, isotropic polytropes, filamentation, gradient growth, phase mixing.
 \end{abstract}
 \section{The exit or growth alternative}
 The difficulty with orbital shear is that a small perturbation of
@@ -55,71 +63,101 @@ by the ball formula. Thus classical continuation is available as long
 as the box holds. All launch classes have zero first moments by
 symmetry and connected positivity.
 
+\paragraph{Relation to earlier work.}
+Filamentation and gradient growth near stable steady states have been proved for two-dimensional
+Hamiltonian flows and perfect fluids \cite{DEJ} and for one-dimensional periodic Vlasov--Poisson
+systems with a fixed background \cite{Tae,Tae2}. In the present self-gravitating setting, the
+alternative covers every nonstationary datum in the classes below rather than generic data, and
+permits the energy defect to be arbitrarily small relative to a stationary component. For spherical
+perturbations of compact galaxies, oscillation and damping have been studied mainly for the
+linearized equation \cite{HRS,HRSS,Kunze,MRV} and numerically \cite{Straub}. Nonlinear stability of
+such models is known \cite{GR,LMR1,LMR2}, and classical solutions are global for spherical data
+\cite{Batt} and in general \cite{LP,Pf,Schaeffer}. The sorting at fixed angular momentum in (1) is
+the rearrangement of \cite[Proposition~2.8]{LMR1}.
+
 \paragraph{Inputs.}
-(i) Assume the one-dimensional Lane--Emden inequalities specified in
-the appendix, including the occupied comparison and the exterior
-bins. The two benchmark certificates use \texttt{profile\_arb.py}
-and the two index checks in the accompanying diagnostics.
+(i) The proof uses strict one-dimensional inequalities for the Lane--Emden profile. They are stated
+in Appendix B and are verified there, for $k=2$ and $k=3/2$, by interval arithmetic with the scripts
+\texttt{profile\_arb.py}, \texttt{index2.py} and \texttt{index150.py}, available at
+\url{https://github.com/mfflanag1/whole-star-filamentation-vp}.
 (ii) Assume (R) for the chosen star. On the occupied spherical
 $L^2(p^{-1}dz)$ space the operator $-D_*-pD_*O$, $D_*=D_{U_*}$,
 has no eigenvalue $i\xi$ for real $\xi\ne0$ on the domain
 $D_*u\in L^2(p^{-1}dz)$ in the flow sense.
-A companion computer-assisted manuscript addresses (R) at both benchmarks. Its spectral verification is independent of the profile replay. We make no spectral assertion for neighboring indices. The qualitative middle-half argument in Section 6 avoids any global $L^2$-in-time linear observation estimate entirely. In particular we never assume
+Hypothesis (R) is not proved here, and we know of no published proof. It is consistent with the
+computations in \cite[Section~4]{Straub}, which found full damping of spherical perturbations for
+$1.3\le k\le3$ and no eigenvalue embedded in the essential spectrum. The qualitative middle-half
+argument in Section 6 avoids any global $L^2$-in-time linear observation estimate entirely. In
+particular we never assume
 $\int_{\mathbb R}\|Oe^{t(-D_*-pD_*O)}u\|^2dt\lesssim\|u\|_2^2$
 for occupied mean-free inputs.
 
-\begin{theorem}
-Fix the future box first and assume the two inputs above.
-A patch means a compact set of stellar $(E,j)$ labels with
-the full orbital angles allowed. Take any spherical, equal-mass \(f_0=f_*+h_0\) with \(h_0\) supported on \textbf{any one fixed compact regular occupied stellar patch}, bounded away from \(j=0\), the circular orbits and the cutoff. Take \(\delta=\|h_0\|_{C^1_{x,v}}\) small. No orbital mean condition is imposed unless stated. Raw means \(\Pi_* h_0=0\), with \(\Pi_Q\) the radial orbit average in \(Q\) and a star subscript indicating \(Q=U_*\). These data have connected positivity.
+\paragraph{Classes of data.}
+Fix a closed box $\mathcal B$, a product of balls in $x$ and $v$, whose interior contains
+$\operatorname{supp}f_*$. All data $f_0$ are nonnegative, spherically symmetric, $C^1$ and supported
+in $\mathcal B$. Write $h_0=f_0-f_*$ and $\delta=\|h_0\|_{C^1_{x,v}}$. Let $\Pi_Q$ be the radial orbit
+average in the well $Q$, with a star for $Q=U_*$. The \emph{cutoff circle} is the circular orbit of
+energy $e_c$, and $j_*=\max_{r>0}r\sqrt{2(e_c-U_*(r))}$ denotes the maximal angular momentum of the star.
+\begin{itemize}
+\item[(P)] \emph{Patch data}: $\int h_0\,dz=0$ and $h_0$ is supported on a fixed compact set of
+orbits $(E_*,j)$, the \emph{patch}, that avoids $j=0$, the circular orbits and the cutoff $E_*=e_c$.
+\item[(C)] \emph{Canonical data}: $f_0=f_*\circ\Phi^{-1}$, where $\Phi$ is a $C^1$ symplectic
+diffeomorphism that commutes with rotations and preserves $|x\times v|$.
+\end{itemize}
+Data of class (P) with $\Pi_*h_0=0$ are called \emph{raw}. All these data have connected positivity sets.
 
-\par\noindent$\bullet$ For \(k=2\) the result covers the whole relative ball except stationary data. It also holds for \(k\) in a neighborhood of 2 with (R), for the fixed box, as specified below.
-\par\noindent$\bullet$ For \(k=3/2\) it covers all raw data, and \textbf{all} nonstationary data on any such patch whose stellar turns avoid the radius of the cutoff circle. On arbitrary patches it also covers nonstationary data with \(\delta^4\le d\), where \(d\) is defined below. One may replace the size condition by
-$\inf_\lambda\|V-U_*-\lambda\|_{C^3(J)}\le C d^{1/4}$
-on a fixed closed annulus $J$ about the cutoff-circle radius,
-with the constant fixed in advance. The raw case has no lower bound relating the size to \(\delta\).
-
-\par\noindent$\bullet$ A separate whole-star class at \textbf{both benchmarks} and near 2 consists of nonstationary small spherical canonical deformations $f_0=f_*\circ\Phi^{-1}$ of the entire star
-in the box, where $\Phi$ is a rotation-equivariant angular-momentum
-preserving $C^1$ symplectic diffeomorphism, with no patch, mean or relative size restriction (Section 7).
-
-Sort the heights at each \(j\) in area \(dr\,dw/(2\pi)\) and call the decreasing profile \(B(y,j)\). Define the fixed equilibrium
+\paragraph{The energy defect.}
+For each $j$ let $B(\cdot,j)$ be the decreasing rearrangement of $f_0$ on the radial plane with
+respect to the area $dr\,dw/(2\pi)$. For a radial potential $V$ let $2\pi I_V(E,j)$ be the area of
+$\{w^2/2+V(r)+j^2/(2r^2)<E\}$, with $I_V=\infty$ for $E\ge0$. By Lemma~\ref{lem:well} in Section 3
+there is a unique equilibrium $b$ near $f_*$ such that
 \[
- b=B(I_V(E_V,j),j),\qquad V=O b,\qquad
- d^2=\mathscr E(f_0)-\mathscr E(b).
- \tag{1}
+ b=B(I_V(E_V,j),j),\qquad V=O b,\qquad\text{and we set}\qquad
+ d^2=\mathscr E(f_0)-\mathscr E(b). \tag{1}
 \]
-Here \(2\pi I_V\) is area below the energy on the radial plane. Use infinite action at nonnegative energy and zero height beyond the sorted support. This is the unique solution near $U_*$ in the class of Section 3. In general it differs from \(\Pi_{Of_0}f_0\). We use it to remove the stationary part of the commutator. There is no prediction that the force tends to \(V\).
+In general $b$ differs from $\Pi_{Of_0}f_0$.
 
-Put \(a=7/4\) near 2, \(a=9/8\) at \(3/2\), and
+\begin{theorem}\label{thm:main}
+Let $k=2$ or $k=3/2$ and assume \textup{(R)}. Fix $\mathcal B$ and, for class \textup{(P)}, the
+patch. There are $\delta_0,c,C>0$, depending only on the star and these choices, with the following
+property. Let $f_0\ne f_*$ be a nonstationary datum with $\delta\le\delta_0$ such that one of these
+holds:
+\begin{itemize}
+\item[(a)] $f_0$ is of class \textup{(C)};
+\item[(b)] $k=2$ and $f_0$ is of class \textup{(P)};
+\item[(c)] $k=3/2$, $f_0$ is of class \textup{(P)}, and in addition either $\Pi_*h_0=0$, or no
+turning radius of the patch equals the radius of the cutoff circle, or $\delta^4\le d$.
+\end{itemize}
+Then the energy defect $d$ in \textup{(1)} is positive, and either the support of $f(t)$ leaves
+$\mathcal B$ at some finite time, or
 \[
- \nu=2+\frac{2(a+1-k)}{k+3}=\frac{2(a+4)}{k+3}.
+ K(s)^2+K(t)^2\ge c\,d^{\nu}(t-s)-C\qquad(0\le s\le t),\qquad K(t)=1+\|\nabla_{x,v}f(t)\|_\infty,
+ \tag{2}
 \]
-For \(k\) near 2 restrict to \(1.95\le k\le2.05\) and the geometric neighborhood of Section 2. There are fixed \(c,C>0\) and a launch threshold such that
-\[
- K(s)^2+K(t)^2\ge c\,d^\nu(t-s)-C,\qquad
- K(t)=1+\|\nabla_{x,v}f(t)\|_\infty .                         \tag{2}
-\]
-This holds for every \(0\le s\le t\) if the future stays in the box. It holds through any prefix in the box with fixed forward slack, and with a change of \(c,C\) up to first exit (Section 6). For nonstationary data \(d>0\). On raw data \(d\asymp\eta=(\int h_0^2/p)^{1/2}\). The exponents on \(d\) in the eventual lower bound for \(K(t)/\sqrt t\) are \(23/20\) and \(41/36\), respectively.
-
-
-The box is a fixed product of closed position and velocity balls
-containing the star and launch. Constants may depend on the star,
-box, patch and fixed comparison constants. For canonical data
-the smallness is that of the resulting distribution in Cartesian
-$C^1$. The same conclusion holds for the compositions specified in
-Section 7. In particular either the support exits in finite time or
-\[
- \|\nabla_{x,v} f(t)\|_\infty\ge c' d^{\nu/2}\sqrt t
- \qquad(t\ge C' d^{-\nu})
-\]
-for every nonstationary launch under consideration.
+where $\nu=23/10$ for $k=2$ and $\nu=41/18$ for $k=3/2$. If the support never leaves $\mathcal B$, then
+$\|\nabla_{x,v}f(t)\|_\infty\ge c'd^{\nu/2}\sqrt t$ for all $t\ge C'd^{-\nu}$, where $c',C'>0$ depend on
+the same quantities as $c,C$.
 \end{theorem}
-Indeed $K(0)$ is uniformly bounded. At index two the stronger
-raw power $d^{23/10}$ in (2) implies also the original estimate
-$K(s)^2+K(t)^2\ge c\eta^{5/2}(t-s-C)_+$ for $\eta\le1$,
-by the absorption at the end of Section 6. No later gradient or
-height hypothesis enters the threshold.
+The last statement follows from (2) with $s=0$, since $K(0)$ is uniformly bounded. The theorem does
+not assert confinement to $\mathcal B$ (and we prove confinement for no nonstationary perturbation),
+does not prove (R), and gives no convergence of the gravitational field.
+
+\paragraph{Exponents and complements.}
+Put $a=7/4$ near $k=2$, $a=9/8$ at $k=3/2$, and
+\[
+\nu=2+\frac{2(a+1-k)}{k+3}=\frac{2(a+4)}{k+3}.
+\]
+For raw data $d\asymp\eta=(\int h_0^2/p)^{1/2}$. The proof also gives the following.
+\begin{enumerate}
+\item Parts (a) and (b) hold, with this $\nu$, for each $k\in[1.95,2.05]$ in the neighborhood of $2$
+described in Section 2 for which (R) holds.
+\item In (c) the condition $\delta^4\le d$ may be replaced by
+$\inf_\lambda\|V-U_*-\lambda\|_{C^3(J)}\le Cd^{1/4}$ on a fixed closed annulus $J$ about the radius of
+the cutoff circle, with $C$ fixed in advance.
+\item Inequality (2) also holds on every initial time interval during which the support stays in
+$\mathcal B$ with a fixed forward slack and, after a change of $c,C$, up to the first exit (Section 6).
+\item The conclusion holds for the compositions described in Section 7.
+\end{enumerate}
 
 \section{Stellar geometry}
 The radial Hamiltonian in $(r,w)$ is
@@ -138,7 +176,10 @@ Use continuous limits at the boundary, with reflection at the
 origin on radial trajectories. The angle increases uniformly from
 pericenter by $2\pi$ per period. The area identity follows by
 using time and energy as coordinates.
-In any radial well under consideration write \(H(I,j)\) for inverse energy, \(\omega=H_I\), \(b_1=-\omega_I,\ v_1=-\omega_j\) at fixed complementary action, \(L=I\omega-H\). A subscript star denotes stellar values. Set \(m(j)=I_*(e_c,j)\), \(d_c(j)=-m'(j)\) for \(0\le j\le j_*\). Write \(d^a(E,j)=\Delta(E,j)/(2\pi)\) for apsidal fraction. Use a compact negative energy ceiling with slack, enlarged for the box by the escape argument in Section 3. The stellar bounds needed, with \(x\) an action, are
+In any radial well under consideration write \(H(I,j)\) for inverse energy, \(\omega=H_I\), \(b_1=-\omega_I,\ v_1=-\omega_j\) at fixed complementary action, \(L=I\omega-H\). A subscript star denotes stellar values. Set \(m(j)=I_*(e_c,j)\), \(d_c(j)=-m'(j)\) for \(0\le j\le j_*\), where $j_*$ is the maximal angular momentum of the star. Write \(d^a(E,j)=\Delta(E,j)/(2\pi)\) for apsidal fraction. Use a compact negative energy ceiling with slack, enlarged for the box by the escape argument in Section 3.
+
+\begin{lemma}[Geometry and period signs for the star]\label{lem:geom}
+For $k=2$, $k=3/2$, and $k$ in a sufficiently small neighborhood of $2$ within $[1.95,2.05]$, on any fixed compact negative energy band containing the occupied set, the stellar action-angle quantities satisfy (with $x$ an action variable)
 \[
  \begin{split}
  b_{1*},v_{1*}&\asymp1,\qquad 1/2\le d_c\le1,\\
@@ -147,17 +188,14 @@ In any radial well under consideration write \(H(I,j)\) for inverse energy, \(\o
     &\ge c[(I-m)^2+jm(I-m)]\quad(I>m).
  \end{split}                                                   \tag{3}
 \]
+Moreover, the squared turning points $a<c$ satisfy $c\asymp I+j$, $c-a\asymp\sqrt{Ic}$, $|a_I|\lesssim a/(c-a)$, $|c_I|\lesssim c/(c-a)$, with bounded $j$-derivatives at fixed $I$, yielding the chart derivative bounds \textup{(8)} below.
+\end{lemma}
+\begin{proof}
+The appendices record the required period signs. In squared radius \(s\), the sign \((s\,2sU_*(\sqrt s))^{(4)}<0\) from Appendix A continues in the Newton exterior, by direct differentiation, and across the surface by regularity. Thus \(T_E\asymp1\) on the compact band by the positive integral formula, so \(b_{1*}=\omega_*^3 T_E/(2\pi)\asymp1\). For squared turns \(a<c\), the period has each turn derivative positive with a uniform margin by the divided difference formula in Appendix A. At fixed \(I\), \(H_{*,j}=\omega d^a\) is the time mean of \(j/r^2\), between \(j/c\) and \(j/a\). Hence both turns increase with \(j\). Their derivatives have sum bounded above and below since \(2H_*\) is the first divided difference, with both partial derivatives bounded above and below, and \(1/2\le d^a\le1\). The lower angle bound follows from the subtracted integral since the second difference decreases in its last node. For the upper bound, in azimuth the inverse radius satisfies \(u''+u=M_*(1/u)/j^2\) with enclosed mass \(M_*\). Its difference from the circular solution at the same \(j\) solves a scalar oscillator with coefficient at least one by monotonicity. Consecutive zeros are at distance at most \(\pi\) by the sine comparison, and there are two crossings per oscillation. Limits give the endpoint bounds. This proves the assertion on \(v_1\): in particular $v_1\asymp1$ follows from $\partial_j T|_I=T_{a_-}(a_-)_j+T_{c_+}(c_+)_j$ and $v_1=\omega^2\partial_j T|_I/(2\pi)$. (The fixed-energy formula involves competing signs.)
 
-The appendices prove the required period signs. In squared radius \(s\), the sign \((s\,2sU_*(\sqrt s))^{(4)}<0\) continues in the Newton exterior, by direct differentiation, and across the surface by regularity. Thus \(T_E\asymp1\) on the compact band by the positive integral formula, so \(b_{1*}=\omega_*^3 T_E/(2\pi)\asymp1\). For squared turns \(a<c\), the period has each turn derivative positive with a uniform margin by the divided difference formula in Appendix A. At fixed \(I\), \(H_{*,j}=\omega d^a\) is the time mean of \(j/r^2\), between \(j/c\) and \(j/a\). Hence both turns increase with \(j\). Their derivatives have sum bounded above and below since \(2H_*\) is the first divided difference, with both partial derivatives bounded above and below, and \(1/2\le d^a\le1\). The lower angle bound follows from the subtracted integral since the second difference decreases in its last node. For the upper bound, in azimuth the inverse radius satisfies \(u''+u=M_*(1/u)/j^2\) with enclosed mass \(M_*\). Its difference from the circular solution at the same \(j\) solves a scalar oscillator with coefficient at least one by monotonicity. Consecutive zeros are at distance at most \(\pi\) by the sine comparison, and there are two crossings per oscillation. Limits give the endpoint bounds. This proves the assertion on \(v_1\).
+The paired comparison in Appendix B gives \(-T_{j^2}\ge c>0\) at fixed energy over the occupied triangle for $k=2$ and $k=3/2$. Indeed each noncollapsed pairing is strict, also at \(j=0\). At a circle the derivative is strictly negative by \(S_{\rm Sch}>0\) at its center in the notation of Appendix B, via the fourth-order limit of \(Z/t^4\). This includes the central limit. Continuity follows by the simple-turn substitution and the smooth interior circular expansion. Hence \(d^a_E=-T_j/(2\pi)\ge0\) and \(v_{1*}=b_{1*}d^a+\omega_*^2 T_j/(2\pi)\) give the second line of (3).
 
-In particular $v_1\asymp1$ follows from
-$\partial_j T|_I=T_{a_-}(a_-)_j+T_{c_+}(c_+)_j$ and
-$v_1=\omega^2\partial_j T|_I/(2\pi)$. The fixed-energy formula
-involves competing signs.
-
-The paired comparison gives \(-T_{j^2}\ge c>0\) at fixed energy over the occupied triangle for both benchmarks. Indeed each noncollapsed pairing is strict, also at \(j=0\). At a circle the derivative is strictly negative by \(S>0\) at its center in the notation below, via the fourth-order limit of \(Z/t^4\). This includes the central limit. Continuity follows by the simple-turn substitution and the smooth interior circular expansion. Hence \(d^a_E=-T_j/(2\pi)\ge0\) and \(v_{1*}=b_{1*}d^a+\omega_*^2 T_j/(2\pi)\) give the second line.
-
-For the exterior, the comparisons in Appendix B at 2 and at \(3/2\) give
+For the exterior, the comparisons in Appendix B at $2$ and at \(3/2\) give
 \(T_j\le \lambda_0 j(E-e_c) T_E\) with \(\lambda_0=2/9,2/7\) respectively, in central Lane--Emden units. The integral on the left of (3) equals
 \[
  \frac{\omega_*(I,j)}{2\pi}\int_{e_c}^{H_*(I,j)}
@@ -165,21 +203,20 @@ For the exterior, the comparisons in Appendix B at 2 and at \(3/2\) give
 \]
 This follows by integrating the action derivatives and using \(I_E=T/(2\pi)\). Since \(m\le j_*-j,\ d_c\ge1/2\) and \(j_*^2<9,7\), respectively, the quadratic term has a strict margin. In a fixed strip above the cutoff \(-T_{j^2}\ge c\) by continuity. This adds the linear term for short intervals, while the quadratic term pays it on longer ones.
 
-These strict margins persist near 2 on a fixed enlarged compact band. For detail, the regular central integral equation for the enthalpy and its ball average gives continuous dependence on \(k\) near zero by contraction on a small radius, also for the Taylor coefficients and their remainders by differentiation in squared radius. Away from zero use the ODE with \(y_+^{k+3/2}\), which depends continuously through two spatial derivatives. The surface is a simple zero. Hence the squared-radius profile \(2sU_*(\sqrt s)\) varies continuously in \(C^4\), smoothly on compact interior radii. On separated turns the simplex formula gives continuity of the two period derivatives, and at occupied circles use the even smooth circular expansion uniformly inside the star. The first line of (3) persists on the larger triangle also from the strict energy derivative integral and turn derivatives. Near the cutoff use the strict strip. Away from it use compactness and continuity of the exterior integral. No uniform spectral exclusion in \(k\) is inferred.
+These strict margins persist near $2$ on a fixed enlarged compact band. For detail, the regular central integral equation for the enthalpy and its ball average gives continuous dependence on \(k\) near zero by contraction on a small radius, also for the Taylor coefficients and their remainders by differentiation in squared radius. Away from zero use the ODE with \(y_+^{k+3/2}\), which depends continuously through two spatial derivatives. The surface is a simple zero. Hence the squared-radius profile \(2sU_*(\sqrt s)\) varies continuously in \(C^4\), smoothly on compact interior radii. On separated turns the simplex formula gives continuity of the two period derivatives, and at occupied circles use the even smooth circular expansion uniformly inside the star. The first line of (3) persists on the larger triangle also from the strict energy derivative integral and turn derivatives. Near the cutoff use the strict strip. Away from it use compactness and continuity of the exterior integral. No uniform spectral exclusion in \(k\) is inferred.
 
-The appendix proves the period comparisons, including the
-index-$3/2$ exterior calculation. We record the initialization
-for later chart estimates.
-
-Write $a,c$ for the squared turns and $Q$ for their second difference. Then \(c\asymp I+j,\ c-a\asymp\sqrt{Ic}\). For these comparisons, \(j^2=acQ(0)\) with the second difference \(Q\asymp1\), and the largest squared radial speed is comparable to \((c-a)^2/c\) by evaluation at the midpoint and the factorization \((s-a)(c-s)Q(s)/s\). It equals twice the energy excess above the minimum, comparable to \(I\). At fixed \(j\), \(|a_I|\lesssim a/(c-a)\), \(|c_I|\lesssim c/(c-a)\) by the turn equations. At fixed \(I\) the two \(j\) derivatives are bounded as shown above. Start at pericenter using radius \(j/\sqrt{cQ(0)}\) and speed \(\sqrt{cQ(0)}\). Differentiate and flow for a bounded time with bounded period derivatives in \(I,j\). This gives (8) below, including the radial limit for \(\partial_I\).
+Finally, write $a,c$ for the squared turns and $Q$ for their second difference. Then \(c\asymp I+j,\ c-a\asymp\sqrt{Ic}\). For these comparisons, \(j^2=acQ(0)\) with the second difference \(Q\asymp1\), and the largest squared radial speed is comparable to \((c-a)^2/c\) by evaluation at the midpoint and the factorization \((s-a)(c-s)Q(s)/s\). It equals twice the energy excess above the minimum, comparable to \(I\). At fixed \(j\), \(|a_I|\lesssim a/(c-a)\), \(|c_I|\lesssim c/(c-a)\) by the turn equations. At fixed \(I\) the two \(j\) derivatives are bounded as shown above. Start at pericenter using radius \(j/\sqrt{cQ(0)}\) and speed \(\sqrt{cQ(0)}\). Differentiate and flow for a bounded time with bounded period derivatives in \(I,j\). This gives (8) below, including the radial limit for \(\partial_I\).
+\end{proof}
 
 \section{Sorting and the energy defect}
-\paragraph{Static gap.}
-
-For $D=D_*$ and $\Pi=\Pi_*$ we have
+\begin{lemma}[Static Antonov gap]\label{lem:gap}
+For $D=D_*$ and $\Pi=\Pi_*$, every $Z\in\mathcal H$ satisfies
 \begin{equation}\tag{G}
  \int p|(1-\Pi)Z|^2\,dz\le\tfrac34\|Z\|_{\mathcal H}^2 .
 \end{equation}
+Consequently, $\|Ou\|_{\mathcal H}^2\le\tfrac34\int |u|^2/p\,dz$ for all occupied mean-free $u\in L^2(p^{-1}dz)$.
+\end{lemma}
+\begin{proof}
 For a smooth spatial test take the zero-mean primitive
 $Du=(1-\Pi)Z$. It is odd in $w$. Put $Y=x\cdot v$. Since
 $D^2Y=-(4\pi\rho_*+U_*'/r)Y$, expanding $D(Y(u/Y))$ and integrating
@@ -193,7 +230,9 @@ degeneracies are null. The last coefficient is at least
 $16\pi\rho_*/3$ by decreasing density. Pair $Du$ with $pZ$ and
 integrate by parts. Since $\int p w^2\dd v=\rho_*$, the squared
 pairing is at most $\|Z\|_{\mathcal H}^2\int4\pi\rho_* p|u|^2\,dz$.
-This proves (G) by density, hence $\|Ou\|^2\le(3/4)\int |u|^2/p\,dz$ for occupied mean-free $u$ by duality.
+This proves (G) by density. It is a form of Antonov's coercivity bound; compare \cite{KS},
+\cite[Lemma~1.1]{GR}, \cite[(4.6)]{LMR1} and \cite[Proposition~7.1]{HRS}. Duality yields the stated bound on $Ou$.
+\end{proof}
 
 \paragraph{Launch contours.}
 At fixed $j$ the strict stellar slope on the enlarged patch gives
@@ -213,11 +252,21 @@ This graph argument needs no zero mean for the graph or its \(C^1\) bounds. Thus
 Extend by zero at and beyond \(m\). Each nonempty positive superlevel is a material disk and on the radial slice the initial contours surround the fixed origin.
 
 \subsection*{The nearby well}
-Here is a construction of (1) giving the regularity needed below. For radial trial wells \(Q\) close to the star in \(C^{1,1}\), with the common tail outside a large ball, iterate \(Q\mapsto O[B(I_Q(E_Q,j),j)]\). The derivative of the lift along a segment of direction \(Z\) is
+\begin{lemma}[Existence, uniqueness, and regularity of the sorted equilibrium]\label{lem:well}
+For patch data $f_0$ of class \textup{(P)} with $\delta=\|h_0\|_{C^1_{x,v}}$ sufficiently small, the map $Q\mapsto O[B(I_Q(E_Q,j),j)]$ has a unique fixed point $V=Ob$ in a small $C^{1,1}$ neighborhood of $U_*$ with the launch mass tail, satisfying $\|V-U_*\|_{C^{1,1}}=O(\delta)$. Writing $s=r^2$ and $\mathcal P_Q(s)=2sQ(\sqrt s)$, the potential $V$ satisfies
+\[
+ \|\mathcal P_V-\mathcal P_*\|_{C^3}=o(1),\quad
+ \|V-U_*\|_{C^3(J)}=O_J(\delta),\quad
+ \|V\|_{C^{3,1/2}(J)}\le C_J                                      \tag{4}
+\]
+on the larger squared-radius range in the first assertion (read in $W^{3,\infty}$ with continuous second derivative) and on each compact positive annulus $J$ in the last two.
+\end{lemma}
+\begin{proof}
+For radial trial wells \(Q\) close to the star in \(C^{1,1}\), with the common tail outside a large ball, iterate \(Q\mapsto O[B(I_Q(E_Q,j),j)]\). The derivative of the lift along a segment of direction \(Z\) is
 \[
   \frac{B_y}{\omega_Q}(I_Q,j)(Z-\Pi_Q Z).
 \]
-This is action differentiation under the area integral, valid a.e. on regular labels, and integrated along segments by the uniform period and supremum bounds. Circular points are null at each segment parameter. Equivalently, bounded action differences under constant potential shifts give absolute continuity first. The weight \(-B_y/\omega_Q\) tends uniformly to \(p\) at the same phase point as wells and launches tend to the star. This follows by action comparison, the turn integral with uniformly close curvature, and continuity of the stellar period through the endpoints. The support of each lift stays on a fixed negative band. The field derivative is a positive variance form of norm at most \(3/4+o(1)\) by the gap. Indeed the unit field ball is precompact in local spatial
+This is action differentiation under the area integral, valid a.e. on regular labels, and integrated along segments by the uniform period and supremum bounds. Circular points are null at each segment parameter. Equivalently, bounded action differences under constant potential shifts give absolute continuity first. The weight \(-B_y/\omega_Q\) tends uniformly to \(p\) at the same phase point as wells and launches tend to the star. This follows by action comparison, the turn integral with uniformly close curvature, and continuity of the stellar period through the endpoints. The support of each lift stays on a fixed negative band. The field derivative is a positive variance form of norm at most \(3/4+o(1)\) by Lemma~\ref{lem:gap}. Indeed the unit field ball is precompact in local spatial
 $L^2$ by Sobolev and Rellich, hence in phase $L^2$ on the box.
 Approximate by a finite net of smooth tests. For each, orbital
 averages converge almost everywhere by finite-time flow convergence
@@ -229,15 +278,7 @@ by orthogonal projection in the invariant bounded weight. Thus on a sufficiently
 from the two constant shifts. Poisson gives the required force Lipschitz bound. The lift has the launch mass by disintegration, so the output has the prescribed tail.
 The closed class is complete by compactness in \(C^1\). At the fixed point interpolation (split at radius $l$ using $|Z(l)|\le l^{-1/2}\|Z\|$ and $|Z(r)-Z(l)|\lesssim l^2\|Z\|_{C^{1,1}}$ inside, then optimize) gives \(C^{1,1}\) distance \(O(\delta)\). These estimates also hold uniformly on the iterates starting at the star, by the recurrence \(B_{n+1}\le C(\delta+B_n^{1/5}\delta^{4/5})\) for that distance.
 
-Write \(s=r^2\), \(\mathcal P_Q(s)=2sQ(\sqrt s)\). We need
-\[
- \|\mathcal P_V-\mathcal P_*\|_{C^3}=o(1),\quad
- \|V-U_*\|_{C^3(J)}=O_J(\delta),\quad
- \|V\|_{C^{3,1/2}(J)}\le C_J                                      \tag{4}
-\]
-on the larger squared-radius range in the first assertion and each compact positive annulus \(J\) in the last two. The first can be read in \(W^{3,\infty}\) with a continuous second derivative.
-
-For the details let \(a_-,c_+\) be squared turns, \(Q_2(s)=\mathcal P_Q[a_-,c_+,s]\) the second divided difference. In addition to \(I_E=T/(2\pi)\), use the subtracted apsidal integral
+For (4), let \(a_-,c_+\) be squared turns, \(Q_2(s)=\mathcal P_Q[a_-,c_+,s]\) the second divided difference. In addition to \(I_E=T/(2\pi)\), use the subtracted apsidal integral
 \[
  \frac{d_Q^a-1/2}{j}
  =\frac1{2\pi}\int_{a_-}^{c_+}
@@ -255,13 +296,21 @@ For \(c_+\ge b_0>0\), the displayed apsidal quotient differs from the stellar on
  D_n=\|\mathcal P_{Q_n}'''-\mathcal P_*'''\|_\infty .
 \]
 The first summand tends to zero at fixed \(b_0\). Choose \(b_0\) small, iterate and pass the derivative bound weakly. On positive annuli only \(c_+\ge b_0\) is needed for suitably small \(b_0\), giving the linear estimate there. For the last assertion in (4) use the Abel formula $\rho(r)=\sqrt2\pi r^{-2}\int d\ell\int_0^\infty F_V(V(r)+\ell/(2r^2)+u,\ell)\,du/\sqrt u$. Extend \(F_V\) constantly below the circular energy for each \(\ell\) on a buffered interval and cut off farther below. One radial derivative of the density at fixed \(\ell\) uses the same Abel kernel against the bounded energy derivative of this extension, plus smooth prefactors. Its \(1/2\)-H\"older bound follows by the \(L^1\) translation estimate for the kernel. Poisson proves (4). These arguments apply first to the iterates or by a.e. differentiation, with bounded first label derivatives. No second launch derivatives are assumed.
+\end{proof}
 
 \subsection*{Coercivity along the flow}
-For a confined time let \(D_f=\int E_V(f-b)\,dz\). The exact identity is
+\begin{lemma}[Energy defect coercivity and cutoff-annulus control]\label{lem:defect}
+On any time interval where the solution remains in $\mathcal B$, set $D_f=\int E_V(f-b)\,dz$. Then for $\delta$ sufficiently small, $\|f-f_*\|_2+\|U-U_*\|_{\mathcal H}=o(1)$, the support at times with fixed forward slack in $\mathcal B$ stays in a common compact negative energy band, and
 \[
  D_f=d^2+\tfrac12\|U-V\|^2,\qquad
  \|f-b\|_2^2\lesssim D_f,\qquad D_f\asymp d^2.                 \tag{5}
 \]
+In particular $d>0$ for every nonstationary datum in class \textup{(P)}, and $d\asymp\eta=(\int h_0^2/p)^{1/2}$ for raw data. Furthermore, on a fixed small annulus about the stellar cutoff-circle radius,
+\[
+ \inf_{\lambda\in\mathbb R}\|V-U_*-\lambda\|_{L^2(dr)}\le C d .           \tag{6}
+\]
+\end{lemma}
+\begin{proof}
 Here and below the flat norm uses physical measure $dz$. On any fixed-box prefix the following first-level argument gives \(\|f-f_*\|_2+\|U-U_*\|=o(1)\) as \(\delta\to0\) even for nonzero mean. At a first convex defect level with square root much larger than \(\delta\), the initial Casimir errors divided by that root tend to zero, which is all the mean-free step needs. The initial convex defect is \(O(\delta^2)\) on the patch. Explicitly take the defect
 $D_*^f=\int[E_*(f-f_*)+C_*(f)-C_*(f_*)]\,dz$
 with $C_*'(h)=(h/a_*)^{1/k}-e_c$.
@@ -272,7 +321,7 @@ initial test errors, pass weakly in physical $L^2$ to a limit of
 $(f-f_*)/\tau$. The argument in the next paragraph with stellar
 reference gives occupied support, zero orbit mean and squared
 weighted norm at most two. Field compactness follows by duality
-from the same Rellich argument. The gap bounds the limiting
+from the same Rellich argument. Lemma~\ref{lem:gap} bounds the limiting
 squared field by $3/2$, whereas conservation gives two.
 If uniform smallness failed, continuity would supply such levels. Every stellar trajectory of nonnegative energy in the box
 leaves a larger spatial ball in finite forward time by the single
@@ -283,16 +332,13 @@ The ball formula gives $|(U-U_*)'|\lesssim\min(r,r^{-1/2}\|f-f_*\|_2)$,
 so finite-time comparison transfers escape to actual trajectories.
 This then provides a common larger negative band in both wells at times with fixed forward slack, including launch on long prefixes. Shorter prefixes need only the launch assertion.
 
-At fixed \(j\) take the convex height primitive whose derivative at \(B(y,j)>0\) is \(-H_V(y,j)\), continuing its slope at height zero and using the one-sided value at the top. For \(j\) outside the launch range both laws vanish. The primitive integrals agree by equimeasurability. Its second derivative is \(\omega_V/(-B_y)\ge c\) on positive levels, and the vacuum excess contributes a nonnegative linear term. This proves the flat bound. For the uniform comparison, along any sequence with \(D_f>0\), divide \(f-b\) by \(\sqrt{D_f}\) and pass weakly to \(u\). We have \(D_f\to0\) from the box and the first-level result. The fields converge strongly by compactness. Smooth height tests at the two equimeasurable laws give \(\Pi_*u=0\) in the occupied interior by Taylor expansion about \(b\). Exterior mass at fixed positive distance in energy from the cutoff is \(O(D_f)\). Convex lower semicontinuity gives \(\int |u|^2/p\le2\), first on compact occupied label rectangles. Test the supporting inequality at \(b+\sqrt{D_f}\psi\) there, using uniform convergence of the inverse slope derivative to \(1/p\), and exhaust. Thus \(\limsup\|U-V\|^2/D_f\le3/2\) by the gap. Energy expansion now proves (5), also at launch. If \(d=0\), \(f_0=b\). Conversely a stationary launch in this class is sorted in its own well since the disk superlevels must be nested circles there. It gives the same fixed point by uniqueness. For raw data the launch estimate above and Taylor expansion give
+At fixed \(j\) take the convex height primitive whose derivative at \(B(y,j)>0\) is \(-H_V(y,j)\), continuing its slope at height zero and using the one-sided value at the top. For \(j\) outside the launch range both laws vanish. The primitive integrals agree by equimeasurability. Its second derivative is \(\omega_V/(-B_y)\ge c\) on positive levels, and the vacuum excess contributes a nonnegative linear term. This proves the flat bound. For the uniform comparison, along any sequence with \(D_f>0\), divide \(f-b\) by \(\sqrt{D_f}\) and pass weakly to \(u\). We have \(D_f\to0\) from the box and the first-level result. The fields converge strongly by compactness. Smooth height tests at the two equimeasurable laws give \(\Pi_*u=0\) in the occupied interior by Taylor expansion about \(b\). Exterior mass at fixed positive distance in energy from the cutoff is \(O(D_f)\). Convex lower semicontinuity gives \(\int |u|^2/p\le2\), first on compact occupied label rectangles. Test the supporting inequality at \(b+\sqrt{D_f}\psi\) there, using uniform convergence of the inverse slope derivative to \(1/p\), and exhaust. Thus \(\limsup\|U-V\|^2/D_f\le3/2\) by Lemma~\ref{lem:gap}. Energy expansion now proves (5), also at launch. If \(d=0\), \(f_0=b\). Conversely a stationary launch in this class is sorted in its own well since the disk superlevels must be nested circles there. It gives the same fixed point by uniqueness. For raw data the launch estimate above and Taylor expansion give
 $\int E_*(f_0-B(I_*,j))\,dz=(1/2+O(\delta))\eta^2$
 by equality of the $C_*$ integrals. Subtracting
 $\|Oh_0\|^2/2\le3\eta^2/8$ gives the lower bound \(d^2\gtrsim\eta^2\) by minimizing the fixed-profile functional \(\|Q\|^2/2+\int H_Q B\,16\pi^3j\,dy\,dj\) at \(V\). Its derivative is \(Q-O[B(I_Q,j)]\) in the field pairing, so the contraction gives the minimum on the segment to the star. The upper bound follows by (5) at launch with the static displacement \(O(\delta\eta)\) in field norm from the contraction and the raw sorted error above, or by the same functional comparison.
 
-A fact special to the patch hypothesis is needed only near the outer cutoff circle. On a fixed small annulus about its stellar radius,
-\[
- \inf_{\lambda\in\mathbb R}\|V-U_*-\lambda\|_{L^2(dr)}\le C d .           \tag{6}
-\]
-Choose a small rectangle of positive low angular momenta untouched by the patch and interior energies such that both radial legs traverse the annulus at speeds bounded below. It exists since the cutoff circle is strictly inside the surface. At fixed \(E_V,j\) there \(b\) is constant and \(f_0=\varphi(E_V-(V-U_*))\) has inverse slope bounded on that interior height range. The \(dr\,dE_V\,dj\) density of phase volume is bounded below. Integrating the least constant error, or the double differences over the annulus, proves (6) from (5).
+Finally, for (6), choose a small rectangle of positive low angular momenta untouched by the patch and interior energies such that both radial legs traverse the annulus about the cutoff circle at speeds bounded below. It exists since the cutoff circle is strictly inside the surface. At fixed \(E_V,j\) there \(b\) is constant and \(f_0=\varphi(E_V-(V-U_*))\) has inverse slope bounded on that interior height range. The \(dr\,dE_V\,dj\) density of phase volume is bounded below. Integrating the least constant error, or the double differences over the annulus, proves (6) from (5).
+\end{proof}
 
 
 \section{The commutator and the stronger weight}
@@ -321,24 +367,37 @@ measure, since $\langle X\rangle=y$. Only angular derivatives
 of the parametrization are needed. Area preservation transports
 the Hamiltonian vector of $Y$, giving
 $\theta_\alpha=Y_I,\ I_\alpha=-Y_\theta$. In these coordinates take centered periodic primitives \(S_\alpha=I\theta_\alpha-y,\ T_\alpha=Y_j\) at fixed \(I,\theta\) in the latter derivative. The first form is regular at the action origin. Area preservation and differentiation of disk area at fixed rank give zero means. Equivalently, for a contour \(z(y,\alpha,j)\) in canonical plane coordinates with area form \(\sigma=dI\wedge d\theta\),
-\(Y_j=-\sigma(z_j,z_\alpha)\) when the parameter derivative is taken in that plane. Tangential relabelings do not affect the determinant, so the original launch angle may be held fixed to compute it. With \(\mathsf H=H+A\), \(A=U-V\), and \(L_{\mathsf H}=I\mathsf H_I-\mathsf H\),
+\(Y_j=-\sigma(z_j,z_\alpha)\) when the parameter derivative is taken in that plane. Tangential relabelings do not affect the determinant, so the initial angle may be held fixed to compute it. Set \(\chi=q^a,\ C=-q^{a+1}/(a+1)\), so \(C_y=\chi,\ C_j=d_c\chi\), and define
+\[
+ \mathcal Q_1=-\int\chi(y)\langle T S_\alpha\rangle\,dy\,dj .
+\]
+
+\begin{proposition}[Derivative of the material-area functional]\label{prop:area}
+With $\mathsf H=H+A$, $A=U-V$, and $L_{\mathsf H}=I\mathsf H_I-\mathsf H$, the time derivative of $\mathcal Q_1$ satisfies
+\[
+ \mathcal Q_1'=\int[F_{\mathsf H}(Y)-F_{\mathsf H}(I)]\,d\mu\,dj
+ -\int_{j=0}(C(Y)-C(I))L_{\mathsf H}\,d\mu,\qquad
+ F_{\mathsf H}(y)=(2C+y\chi)\mathsf H_j-d_c\chi L_{\mathsf H}. \tag{9}
+\]
+The free-transport part (setting $\mathsf H=H$) equals the bulk integral
+\[
+ \int\!\!\int_I^Y\!\!\int_I^y
+ [3\chi(y)v_1(x)+\chi_y(y)(y v_1(x)-d_c x b_1(x))]\,dx\,dy\,d\mu\,dj \tag{10}
+\]
+minus the radial boundary trace in \textup{(9)}. In the stellar chart ($V=U_*$), \textup{(10)} is bounded below by $cN_1^2$, with the stronger exterior weight
+\[
+  Q_h^a p_1^2+jm\,Q_h^a p_1 \qquad (I>m).                    \tag{11}
+\]
+\end{proposition}
+\begin{proof}
+First,
 \[
  S_t=L_{\mathsf H},\qquad T_t=\mathsf H_j
  \quad\text{modulo angle constants}.
 \]
 The first follows from the Lie derivative of \(I\,d\theta\). In the second the parameter derivative of the vector field gives \(\partial_\alpha\mathsf H_j\) after differentiation of the determinant. One may work away from the pole first. For each fixed interior \(j\) the potential on an annulus is \(C^{3,1/2}\). The polar construction at the circular orbit requires only a \(C^1\) chart here. In the Morse coordinate \(\operatorname{sgn}(r-r_c)\sqrt{2(V_{\rm eff}-V_{\min})}\) the area density is \(C^1\) with continuous parameter derivative near the minimum. This follows by factoring the squared distance using the integral of \(V_{\rm eff}''\), or Taylor expansion through degree three for the second derivative of the square root. Normalize its angular integral and rescale the radius by the positive square root of mean disk density. Angular correction is \(O(\sqrt I)\) with bounded radial derivative. The resulting Cartesian chart and inverse are \(C^1\) through zero, including the parameter. For the identities one can smooth the reference potential on compact positive annuli and pass the integrated identities for the \textbf{same physical material disks} by this \(C^1\) convergence. Only first derivatives of the charts remain. The actual Hamiltonian in each approximate chart is the full physical one.
 
-Set \(\chi=q^a,\ C=-q^{a+1}/(a+1)\), so \(C_y=\chi,\ C_j=d_c\chi\). Define
-\[
- \mathcal Q_1=-\int\chi(y)\langle T S_\alpha\rangle\,dy\,dj .
-\]
-Its derivative is
-\[
- \int[F_{\mathsf H}(Y)-F_{\mathsf H}(I)]\,d\mu\,dj
- -\int_{j=0}(C(Y)-C(I))L_{\mathsf H}\,d\mu,\qquad
- F_{\mathsf H}(y)=(2C+y\chi)\mathsf H_j-d_c\chi L_{\mathsf H}. \tag{9}
-\]
-Indeed before integration by parts it is \(-\chi \mathsf H_j(IY_I-Y)+\chi Y_j L_{\mathsf H}\). The mixed derivatives cancel by \(\partial_I(I\mathsf H_j)-\partial_j L_{\mathsf H}=2\mathsf H_j\). Subtract the identity labeling. At \(I=0\) the boundary multiplier is \(I\mathsf H_j\). At \(j_*\) the weight vanishes. The upper action boundary may be placed beyond both supports, where the composites vanish. Vacuum composites of \(C\) have vanishing first derivatives at the edge away from the coordinate singularities, since \(a>k-1\). First fix $\varepsilon\le j\le j_*-\varepsilon$
+Differentiating $\mathcal Q_1$ before integration by parts gives \(-\chi \mathsf H_j(IY_I-Y)+\chi Y_j L_{\mathsf H}\). The mixed derivatives cancel by \(\partial_I(I\mathsf H_j)-\partial_j L_{\mathsf H}=2\mathsf H_j\). Subtract the identity labeling. At \(I=0\) the boundary multiplier is \(I\mathsf H_j\). At \(j_*\) the weight vanishes. The upper action boundary may be placed beyond both supports, where the composites vanish. Vacuum composites of \(C\) have vanishing first derivatives at the edge away from the coordinate singularities, since \(a>k-1\). First fix $\varepsilon\le j\le j_*-\varepsilon$
 and restrict $\delta'<y<m-\delta'$ for variation of the flow.
 The initial rank is $C^1$ through zero since $B_y(0,j)<0$,
 and $\rho_f\in C^1$ gives $U_f\in C^3$ on positive annuli.
@@ -348,26 +407,27 @@ Second, impose $I\ge I_0>0$ for integration by parts, cancel
 $I\mathsf H_{Ij}$ before passing to the limit and send $I_0\downarrow0$.
 For a smoothed chart these operations precede passage to the
 $C^1$ chart at fixed interior $j$ range. Finally let
-$\varepsilon\downarrow0$. At \(j=0\) the Cartesian representatives and their action derivatives converge at fixed positive action by the pericenter flow formula, and the inverse profile converges at positive heights. Dominated convergence gives the stated trace.
+$\varepsilon\downarrow0$. At \(j=0\) the Cartesian representatives and their action derivatives converge at fixed positive action by the pericenter flow formula, and the inverse profile converges at positive heights. Dominated convergence gives the stated trace (9).
 
-\subsection*{Free transport and the radial boundary}
-For the free bulk subtract the equimeasurable primitive with derivative \(\partial_y F_H(y)\) evaluated at action \(y\) and zero above \(m\). The cost is the oriented integral
-\[
- \int_I^Y\int_I^y
- [3\chi(y)v_1(x)+\chi_y(y)(y v_1(x)-d_c x b_1(x))]\,dx\,dy . \tag{10}
-\]
-In the stellar case this pays \(cN_1^2\) after integration. For \(I\le m\) split \(yv_1=(y-x)v_1+xv_1\). Integrating the first piece by parts leaves \(2\int_I^Y\chi(y)\int_I^y v_1+\chi(Y)\int_I^Y(Y-x)v_1(x)dx\), paying \(c Q_h^a|I-Y|^2\). The other piece pays \(cj\int_{[I,Y]}q(y)^{a-1}|\int_I^y x\,dx|dy\) by (3). When \(Q_h<m/2\) all \(x\ge m/2\), yielding the second weight in (7), and otherwise the first suffices. If \(I>m\), split the inner integral at \(m\). The interior part works with \(m\) in place of \(I\). For the exterior part use \(y\le m\) and (3), paying \(c Q_h^a[(I-m)^2+jm(I-m)]\). The resulting exterior weight in (7) is
-\[
-  Q_h^a p_1^2+jm\,Q_h^a p_1 \qquad (I>m).                    \tag{11}
-\]
-This is paid since \(m-Y=Q_h\). This distinction also enters the energy estimate below.
+For the free bulk subtract the equimeasurable primitive with derivative \(\partial_y F_H(y)\) evaluated at action \(y\) and zero above \(m\). This yields the oriented integral (10). In the stellar case (10) pays \(cN_1^2\) after integration: for \(I\le m\) split \(yv_1=(y-x)v_1+xv_1\). Integrating the first piece by parts leaves \(2\int_I^Y\chi(y)\int_I^y v_1+\chi(Y)\int_I^Y(Y-x)v_1(x)dx\), paying \(c Q_h^a|I-Y|^2\). The other piece pays \(cj\int_{[I,Y]}q(y)^{a-1}|\int_I^y x\,dx|dy\) by (3). When \(Q_h<m/2\) all \(x\ge m/2\), yielding the second weight in (7), and otherwise the first suffices. If \(I>m\), split the inner integral at \(m\). The interior part works with \(m\) in place of \(I\). For the exterior part use \(y\le m\) and (3), paying \(c Q_h^a[(I-m)^2+jm(I-m)]\). This gives the exterior weight (11) since \(m-Y=Q_h\).
+\end{proof}
 
+\subsection*{The radial boundary functional}
 For the boundary use the signed radial plane modulo
 $(x_1,v_1)\mapsto(-x_1,-v_1)$ and put \(l(y)=yq(y,0)^a\),
 \[
  \mathcal Q_0=\int_{j=0}l(y)\langle S(\theta_\alpha-1)\rangle\,dy,\qquad
  N_0^2=\int_{j=0}\left[l(Y)|I-Y|^2+\int_{[I,Y]}|I-y|l(y)\,dy\right]d\mu .
 \]
+Set \(N^2=N_1^2+N_0^2,\ \mathcal Q=\mathcal Q_1+M_0\mathcal Q_0\) for a sufficiently large fixed \(M_0\), and \(\mathcal A=\|A'\|_\infty+\|A'\|_{L^2(dr/r)}\).
+
+\begin{proposition}[Radial boundary control and field bounds]\label{prop:radial}
+For sufficiently large fixed $M_0$, the free-transport derivative of $M_0\mathcal Q_0$ is at least $cN_0^2$ and dominates the radial boundary trace in \textup{(9)}. Moreover,
+\[
+ |\mathcal Q|\le C K^2,\qquad |\mathcal Q'_{\rm field}|\le C N\mathcal A . \tag{12}
+\]
+\end{proposition}
+\begin{proof}
 The origin is fixed on the signed radial plane, so all positive contours continue to surround it on the reflected quotient. On this quotient the action is half the signed-plane action.
 For each rank differentiate and integrate by parts in $\alpha$ to get
 $\langle\mathsf H(1-\theta_\alpha)+(y-I)\mathsf H_I\rangle$.
@@ -387,23 +447,30 @@ since $I$ is bounded. Otherwise use
 $[Y+c_0 I,Y+2c_0 I]$ with $0<c_0<1/8$ and
 $2c_0 I_{\max}\le m/4$.
 
-Set \(N^2=N_1^2+N_0^2,\ \mathcal Q=\mathcal Q_1+M_0\mathcal Q_0\) for a sufficiently large fixed \(M_0\), and \(\mathcal A=\|A'\|_\infty+\|A'\|_{L^2(dr/r)}\). We have
-\[
- |\mathcal Q|\le C K^2,\qquad |\mathcal Q'_{\rm field}|\le C N\mathcal A . \tag{12}
-\]
-For the first bound, $I|\theta_\alpha|=I|f_I/B_y|\lesssim K\sqrt I q^{1-k}$.
+For the first bound in (12), $I|\theta_\alpha|=I|f_I/B_y|\lesssim K\sqrt I q^{1-k}$.
 Thus \(|S_\alpha|+|S|\lesssim K q^{1-k}\), and \(|Y_j|\lesssim K q^{1-k}(1+(I+j)^{-1/2})\). Bound the centered primitive of \(Y_j\) by its angular \(L^1\) cost. On the radial slice the other factor costs \(1+Kq^{1-k}I^{-1/2}\). After disintegration the only extra weight is \(q(Y)^{a-2(k-1)}\), with exponent strictly larger than \(-1/2\). H\"older with an exponent slightly above 2 for that weight and the conjugate below 2 for the coordinate singularity suffices by rank preservation.
 
-In (9) the two coefficient differences are \(O(Q_h^{a-1}|I-Y|)\). Divide by the square root of the first weight in (7),(11). The remaining square \(Q_h^{a-2}\) on \(Q_h>0\) is integrable by the two marginals since \(a>1\). The additional \(1/(I+j)\) from (8) occurs where \(q(I)\) is bounded below or \(I+j\) is bounded below. The radial trace uses \(I A_I-A+A(0)=O(\sqrt I\mathcal A)\). For \(\mathcal Q_0\), the same Stokes subtraction followed by integration in rank leaves \(l(Y)-l(I)\) against \(A-A(0)\) and a coefficient of size at most \(l(Y)|I-Y|+\int_{[I,Y]}l\) against \(A_I\). The former uses the same \(Q_h^{a-2}\) test, the latter has \(L^2\) norm \(O(N_0)\) by boundedness of \(l\) and \((\int_{[I,Y]}l)^2\lesssim\int_{[I,Y]}|I-y|l\). Use \(\|A_I\|_{2,j=0}\lesssim\|A'\|_{L^2(dr/r)}\) from \(I\asymp r^2+w^2\). Spatial constants cancel.
+For the field bound in (12), in (9) the two coefficient differences are \(O(Q_h^{a-1}|I-Y|)\). Divide by the square root of the first weight in (7),(11). The remaining square \(Q_h^{a-2}\) on \(Q_h>0\) is integrable by the two marginals since \(a>1\). The additional \(1/(I+j)\) from (8) occurs where \(q(I)\) is bounded below or \(I+j\) is bounded below. The radial trace uses \(I A_I-A+A(0)=O(\sqrt I\mathcal A)\). For \(\mathcal Q_0\), the same Stokes subtraction followed by integration in rank leaves \(l(Y)-l(I)\) against \(A-A(0)\) and a coefficient of size at most \(l(Y)|I-Y|+\int_{[I,Y]}l\) against \(A_I\). The former uses the same \(Q_h^{a-2}\) test, the latter has \(L^2\) norm \(O(N_0)\) by boundedness of \(l\) and \((\int_{[I,Y]}l)^2\lesssim\int_{[I,Y]}|I-y|l\). Use \(\|A_I\|_{2,j=0}\lesssim\|A'\|_{L^2(dr/r)}\) from \(I\asymp r^2+w^2\). Spatial constants cancel.
+\end{proof}
 
 
-\section{Moving the free comparison to \(V\)}
+\section{Moving the free comparison to \texorpdfstring{\(V\)}{V}}
 
-Away from the endpoint \(j_*,I=0\), (10) still pays (7),(11). We give details as pointwise stability of \(T_E\) at every circle would require more smoothness.
+\begin{proposition}[Transfer of coercivity from $U_*$ to $V$]\label{prop:transfer}
+In the chart of the sorted potential $V$ (or in the stellar chart $U_*$ with $b^\circ=B(I_*,j)$ in the raw $k=3/2$ case), for $\delta$ sufficiently small, the free-transport integral \textup{(10)} satisfies the lower bound $\ge cN_1^2 - o(d^\nu)$ in each of the following cases:
+\begin{enumerate}
+\item[(i)] $k=2$ (and $k$ in the geometric neighborhood of $2$) for arbitrary patch data \textup{(P)};
+\item[(ii)] $k=3/2$ for patch data \textup{(P)} whose stellar turning points miss the radius of the cutoff circle (with zero remainder);
+\item[(iii)] $k=3/2$ for arbitrary patch data \textup{(P)} satisfying $\delta^4\le d$ (or $\inf_\lambda\|V-U_*-\lambda\|_{C^3(J)}\le Cd^{1/4}$);
+\item[(iv)] $k=3/2$ for raw patch data ($\Pi_*h_0=0$), using the stellar chart and $b^\circ=B(I_*,j)$, with static field error $\|Ob^\circ-U_*\|_{\mathcal A}\lesssim\eta^{3/2}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Away from the endpoint \(j_*,I=0\), (10) still pays (7),(11) directly, as we now check since pointwise stability of \(T_E\) at every circle would require more smoothness.
 
 For \(m\ge m_0>0\), near the cutoff \(x=m\) the turns are separated. There \(T_E\) stays positive and \(-T_{j^2}\) stays strictly positive on a uniform strip by (4) and the fixed-turn formula. The difference between \(d_V^a(H_V(m,j),j)\) and \(d_c(j)\) is \(o(1)j\) by the subtracted integral. Consequently \(d_c b_1-v_1\ge c j\) on this strip, using monotonicity of \(d_V^a\) on the inside and the bound \(C j |x-m|\) for its change on the outside. This also proves the exterior lower bound there, since \(d_c x b_1-mv_1=(x-m)d_c b_1+m(d_c b_1-v_1)\). Farther out use compactness and the stellar exterior bound. In the interior away from the strip, \(x(b_1-b_{1*})=o(1)\) uniformly. For separated turns this follows from (4), and as \(x\to0\) use \(x|b_1|\lesssim\sqrt{x c_+}\). Errors supported at \(x\) a fixed distance below \(m\) are absorbed by the first weight since on the interior triangle reaching those \(x\), \(Q_h\) is bounded below. The same argument works if \(m\) is small but \(I\) stays a fixed distance above \(m\), using the exterior integral and the interior cost estimate below or bounding the entire inner part by \(C q(Y)^a o(1)\) in error.
 
-It remains to control the corner \(m,I\) both small, where \(j\asymp1\) and both turns are close to the stellar cutoff circle. Write \(D=\sqrt{\mathscr E(f_0)-\mathscr E(b)}=d\). Near index 2, (4),(6) give, after a constant shift of the well, on a slightly smaller annulus
+It remains to control the corner \(m,I\) both small, where \(j\asymp1\) and both turns are close to the stellar cutoff circle. Write \(D=\sqrt{\mathscr E(f_0)-\mathscr E(b)}=d\). For case (i) near index $2$, (4),(6) give, after a constant shift of the well, on a slightly smaller annulus
 \[
  \|\partial_r^i(V-U_*)\|_\infty\lesssim D^{(7-2i)/8},
  \qquad i=0,1,2 .
@@ -430,22 +497,22 @@ To apply (13), compare (10) to its stellar value. The \(v_1\) error costs \(o(1)
  C D^{27/16}\int_{I,m\lesssim z,\ Q_h>0} Q_h^{a-2}\,d\mu\,dj
  \le C D^{27/16} z^a=C D^{75/32}=o(D^\nu).                  \tag{14}
 \]
-The integral uses the two marginals and \(dm\asymp-dj\) in absolute value. Here \(\nu\le (23/2)/4.95<75/32\). This is why control in a norm weaker than four potential derivatives suffices.
+The integral uses the two marginals and \(dm\asymp-dj\) in absolute value. Here \(\nu\le (23/2)/4.95<75/32\). This proves (i).
 
-\textbf{Patches whose turns miss the cutoff-circle radius.} At \(3/2\) there is a way to avoid a size restriction even for arbitrary means. Suppose that on the compact stellar label patch neither turn equals the radius of the cutoff circle. Crossing its annulus is allowed. The property holds with a buffer on a slightly larger patch. In this case \(V-U_*\) tends to zero in \(C^4\) on a small annulus about the circle. Hence \(b_1\to b_{1*}\) uniformly even at these circles, by the symmetric period formula. More explicitly, the two endpoint partial derivatives of the period have difference equal to the turn gap times a continuous expression in the second derivatives of the simplex average. This cancels the singularity in the opposite turn velocities in Section 5. Now \(d_c b_1-v_1\) has a fixed positive lower bound throughout this corner by (3) and \(j\asymp1\). The proof applies without (14).
+For case (ii), suppose that on the compact stellar label patch neither turn equals the radius of the cutoff circle (crossing its annulus is allowed). The property holds with a buffer on a slightly larger patch. In this case \(V-U_*\) tends to zero in \(C^4\) on a small annulus about the circle. Hence \(b_1\to b_{1*}\) uniformly even at these circles, by the symmetric period formula. More explicitly, the two endpoint partial derivatives of the period have difference equal to the turn gap times a continuous expression in the second derivatives of the simplex average. This cancels the singularity in the opposite turn velocities above. Now \(d_c b_1-v_1\) has a fixed positive lower bound throughout this corner by (3) and \(j\asymp1\), giving (ii) without (14).
 
-To prove the regularity, split the density into the contribution of \(B-B_*\) and that of \(B_*\), both lifted in \(V\). In the first change variables to \(E,j\). The radial dependence in the integral lies only in \(r^{-2}\) and the Abel kernel of \(E-V(r)-j^2/(2r^2)\), with support separated from its singularity by the turn hypothesis and uniform convergence of the turns. Thus the first contribution is \(O(\delta)\) in \(C^2\).
+To prove the $C^4$ convergence, split the density into the contribution of \(B-B_*\) and that of \(B_*\), both lifted in \(V\). In the first change variables to \(E,j\). The radial dependence in the integral lies only in \(r^{-2}\) and the Abel kernel of \(E-V(r)-j^2/(2r^2)\), with support separated from its singularity by the turn hypothesis and uniform convergence of the turns. Thus the first contribution is \(O(\delta)\) in \(C^2\).
 
 For the second use fixed \(w,j\) and factor \(r^{-2}\). Set \(E=w^2/2+V(r)+j^2/(2r^2),\ x=I_V(E,j)\). The second radial derivative of the integrand apart from the prefactor is
 \[
  B_{*yy}(x,j)(I_E E_r)^2+
  B_{*y}(x,j)(I_{EE} E_r^2+I_E E_{rr}).
 \]
-On this annulus \(|I_{EE}|\lesssim 1+x^{-1/2}\) by the turn bounds, and \(|E_r|\lesssim\sqrt x\) near the bottom by uniform positive curvature. The last two terms are bounded. The possible singularity of the first is at worst \(C(m-x)^{-1/2}\) inside the cutoff. For each \(j\) its \(w\) integral is uniformly bounded by comparison with \((H_V(m,j)-V(r)-j^2/(2r^2)-w^2/2)^{-1/2}\) on the positive part. The derivatives hold weakly as well, by integrating on the positive intervals and using \(B_{*y}=0\) at the edge. For continuity and uniform convergence take any converging sequence of radii and wells tending to the stellar well. For almost every \(j\) the limiting velocity cap is strictly positive or the orbit range misses that radius strictly. Indeed at the star the cutoff energy is constant. For a fixed nearby well the same null-set fact holds since \(j\mapsto H_V(m,j)-V(r)-j^2/(2r^2)\) has derivative \(\omega_V(d_V^a-d_c)-j/r^2<0\) for \(j>0\) by Section 3 at \(m\) (there the outer turn is bounded below). Scale \(w\) by its cap and use the integrable arcsine majorant, then integrate in \(j\). At simple turns convergence of \(I_{EE}\) follows from (4), and the bottom points are null. This proves uniform convergence of the density through two derivatives and the claimed result by Poisson.
+On this annulus \(|I_{EE}|\lesssim 1+x^{-1/2}\) by the turn bounds, and \(|E_r|\lesssim\sqrt x\) near the bottom by uniform positive curvature. The last two terms are bounded. The possible singularity of the first is at worst \(C(m-x)^{-1/2}\) inside the cutoff. For each \(j\) its \(w\) integral is uniformly bounded by comparison with \((H_V(m,j)-V(r)-j^2/(2r^2)-w^2/2)^{-1/2}\) on the positive part. The derivatives hold weakly as well, by integrating on the positive intervals and using \(B_{*y}=0\) at the edge. For continuity and uniform convergence take any converging sequence of radii and wells tending to the stellar well. For almost every \(j\) the limiting velocity cap is strictly positive or the orbit range misses that radius strictly. Indeed at the star the cutoff energy is constant. For a fixed nearby well the same null-set fact holds since \(j\mapsto H_V(m,j)-V(r)-j^2/(2r^2)\) has derivative \(\omega_V(d_V^a-d_c)-j/r^2<0\) for \(j>0\) by Section 3 at \(m\) (there the outer turn is bounded below). Scale \(w\) by its cap and use the integrable arcsine majorant, then integrate in \(j\). At simple turns convergence of \(I_{EE}\) follows from (4), and the bottom points are null. This proves uniform convergence of the density through two derivatives and the claimed $C^4$ convergence by Poisson.
 
-At \(3/2\) for the remaining nonraw assertion, use instead \(|x(b_1-b_{1*})|\lesssim \delta\sqrt{x}\) on that annulus. To see this, in the differentiated simplex formula at fixed turns use the \(C^3\) bound \(O(\delta)\) from (4). The relative turn-gap change and the turn changes are \(O(\delta)\) by the same midpoint argument. The period turn derivatives are bounded, their changes \(O(\delta)\), proving the assertion. The error can now be absorbed outside \(m,I\lesssim C_1\delta^2\) by the same comparison, since \(m+p_1\gtrsim\max(m,I)\) in the exterior. Inside, use the derivative bound directly. Integrating costs \(O((\delta^2)^{a+4})=o(d^\nu)\) for \(d\ge\delta^4\). More generally it suffices that \(\|V-U_*-\lambda\|_{C^3(J)}\le C d^{1/4}\) for some constant shift on a fixed annulus about the cutoff circle, with any prescribed \(C\). In particular this allows arbitrarily large stationary components relative to \(d\) when their field there vanishes.
+For case (iii) at \(k=3/2\), use instead \(|x(b_1-b_{1*})|\lesssim \delta\sqrt{x}\) on that annulus. To see this, in the differentiated simplex formula at fixed turns use the \(C^3\) bound \(O(\delta)\) from (4). The relative turn-gap change and the turn changes are \(O(\delta)\) by the same midpoint argument. The period turn derivatives are bounded, their changes \(O(\delta)\), proving the assertion. The error can now be absorbed outside \(m,I\lesssim C_1\delta^2\) by the same comparison, since \(m+p_1\gtrsim\max(m,I)\) in the exterior. Inside, use the derivative bound directly. Integrating costs \(O((\delta^2)^{a+4})=o(d^\nu)\) for \(d\ge\delta^4\). More generally it suffices that \(\|V-U_*-\lambda\|_{C^3(J)}\le C d^{1/4}\) for some constant shift on a fixed annulus about the cutoff circle, with any prescribed \(C\).
 
-For \textbf{raw} \(3/2\) use the original stellar chart throughout (7)--(12), with \(b^\circ=B(I_*,j)\) in place of \(b\) and \(A=U-U_*\). There is no change-of-period error. We claim \(\|O b^\circ-U_*\|_{\mathcal A}\lesssim\eta^{3/2}\), where the norm means the two force terms of (12). Indeed $k_r=\Pi_*{\bf1}_{|x|\le r}$ is uniformly
+For case (iv) (raw \(k=3/2\)), use the original stellar chart throughout (7)--(12), with \(b^\circ=B(I_*,j)\) in place of \(b\) and \(A=U-U_*\). There is no change-of-period error. We prove \(\|O b^\circ-U_*\|_{\mathcal A}\lesssim\eta^{3/2}\), where the norm means the two force terms of (12). Indeed $k_r=\Pi_*{\bf1}_{|x|\le r}$ is uniformly
 $1/2$-H\"older in action on the enlarged patch by Lipschitz
 orbit dependence and the $O(\sqrt h)$ time spent in a strip
 of width $h$ at simple turns. Test $b^\circ-f_0$ against
@@ -459,7 +526,9 @@ patch give $C\eta^{3/2}$ without a launch derivative factor.
 The force difference vanishes near zero and beyond the patch
 by equal mass. The energy lower bound is \(\int E_*(f-b^\circ)\gtrsim\eta^2\) by Section 3 and conservation, since
 $\int E_*(f-b^\circ)=\int E_*(f_0-b^\circ)
-+(\|U-U_*\|^2-\|Oh_0\|^2)/2$. We retain the notation \(b,V\) for the chart lift and reference well in the next section, using this replacement only for that raw argument.
++(\|U-U_*\|^2-\|Oh_0\|^2)/2$.
+\end{proof}
+We retain the notation \(b,V\) for the chart lift and reference well in the next section, using the replacement $b^\circ,U_*$ only for the raw $k=3/2$ case.
 
 
 \section{Absorption on every translate}
@@ -481,6 +550,10 @@ Near 2 use \(a\le2k-2\). At \(3/2\) use \(Q_h^\beta(Q_h+jm)\ge (jm)^\beta Q_h\),
 by integrating \(j^2/W_j\) up to \(C r'\) in the ball formula. This suffices for compactness in \(\mathcal H\). The stronger central norm in (16) requires time integration.
 
 \subsection*{Time integration near the center}
+\begin{lemma}[Time-integrated central force control]\label{lem:center}
+On any unit time interval $J$ in the box, the central contribution ($r\le l$) to $\int_J \mathcal A^2\,dt$ can be made an arbitrarily small multiple of $\int_J N^2\,dt$ (up to the negligible static error in the raw $k=3/2$ case) by choosing $l>0$ small; on $r\ge l$, compactness gives for every $\epsilon>0$ a constant $C_{\epsilon,l}$ such that the squared strong force norms on $r\ge l$ are bounded by $\epsilon\|g\|_X^2+C_{\epsilon,l}\|Og\|_{\mathcal H}^2$.
+\end{lemma}
+\begin{proof}
 On a unit interval \(J\) the source in
 \[
  (\partial_t+D_U)g=A'\partial_w b
@@ -488,13 +561,21 @@ On a unit interval \(J\) the source in
 has \(X\) norm bounded by \(CN\) at each time. Indeed \(\partial_w b\) is bounded, the small-\(r\) velocity fiber has \(W_j\) integral \(O(r^{1+\beta})\), and (17) applies, with the negligible static error in the raw case. The actual flow preserves the weighted volume. Starting at a time of at most mean square and integrating in both directions shows that the integral in starting volume of \(\sup_J |g|^2\) along these trajectories is at most \(C\int_J N^2\).
 
 For a shell \(r\in[l/2,l]\) with \(l\) small, split the enclosed source at speed \(\sigma=l^{1/4}\). The squared \textbf{supremum on the shell} from the slow part costs \(C l^{-\beta}\sigma^{4-\beta}N^2\) by (17) with the shorter velocity fiber. For the fast part the time integral of the squared supremum costs \(C l^{-\beta}l\sigma^{-2}\int_J N^2\). A particle spends \(O(l/\sigma^2)\) in \(r<l,\ |v|>\sigma\) on a unit. To see this, divide the unit into \(O(1/\sigma)\) pieces and on a piece with a visit use the projection on the visiting velocity direction and the bounded acceleration. Both powers of \(l\) are positive. Summing dyadically makes the central contribution to the time integral of \(\mathcal A^2\) an arbitrarily small multiple of \(\int_J N^2\), up to the negligible static error. On \(r\ge l\) compactness gives a bound \(\epsilon\|g\|_X^2+C_{\epsilon,l}\|Og\|^2\) for the squared strong force norms, by contradiction on the unit ball.
+\end{proof}
 
 \subsection*{Exclusion of modes in the larger space}
+\begin{lemma}[No oscillating modes in $X$ and resolvent compactness]\label{lem:modes}
+Assume \textup{(R)}. On the occupied mean-free subspace of $X$, the operator $\mathcal L=-D_*-pD_*O$ has no purely imaginary eigenvalue $-i\xi$ ($\xi\in\mathbb R$). Consequently, for every $\epsilon>0$ there exists $C_\epsilon>0$ such that, uniformly in $\xi\in\mathbb R$ on the domain of $\mathcal L$,
+\[
+ \|O u\|_{\mathcal H}^2\le\epsilon\|u\|_X^2+C_\epsilon\|(i\xi-\mathcal L)u\|_X^2.\tag{18}
+\]
+\end{lemma}
+\begin{proof}
 The free flow is a strongly continuous isometry in the weighted
 space on the occupied set, by volume and $j$ conservation and
 density. Its generator is the distributional transport operator
 with the flow domain, equivalently the direct sum of the angle
-multipliers $-in\omega_*$. On the occupied mean-free subspace of \(X\) put \(\mathcal L=-D_*-pD_*O\). The perturbation is bounded by (17). At eigenfrequency zero the equation implies \(u=-p(1-\Pi_*)Ou\) by averaging, so the gap applies. At eigenvalue \(-i\xi\), \(\xi\ne0\), set \(Z=Ou\). For almost every fixed \(j>0\) the nonconstant harmonics satisfy
+multipliers $-in\omega_*$. The perturbation $-pD_*O$ is bounded by (17). At eigenfrequency zero the equation implies \(u=-p(1-\Pi_*)Ou\) by averaging, so Lemma~\ref{lem:gap} applies. At eigenvalue \(-i\xi\), \(\xi\ne0\), set \(Z=Ou\). For almost every fixed \(j>0\) the nonconstant harmonics satisfy
 \[
  |u_n|=p|n\omega_* Z_n|/|n\omega_*-\xi|,\qquad
  |Z_n(I)-Z_n(I')|\le C j^{-\beta/2}|\sqrt I-\sqrt{I'}| .
@@ -506,24 +587,25 @@ corner for index two the sharper logarithm is integrable since
 $j\log(1/s_0)\,dj=\tfrac12\log(1/s_0)\,d(j^2)$.
 Thus \(u,D_*u\) are in the occupied energy space and (R) excludes the mode.
 
-Compactness now gives, for every \(\epsilon>0\), uniformly in real \(\xi\) on the generator domain,
-\[
- \|O u\|^2\le\epsilon\|u\|_X^2+C_\epsilon\|(i\xi-\mathcal L)u\|_X^2.\tag{18}
-\]
-Otherwise a weak limit of unit approximate eigenvectors with nonvanishing fields would give a mode at bounded frequency or zero vector at unbounded frequency, by testing on the adjoint domain.
+Compactness now gives (18): otherwise a weak limit of unit approximate eigenvectors with nonvanishing fields would give a mode at bounded frequency or zero vector at unbounded frequency, by testing on the adjoint domain.
+\end{proof}
 
 \subsection*{Uniform absorption}
-Translate hypothetical violating blocks of a fixed length \(L_1\) to \([0,L_1]\) along launches tending to zero. Normalize \(g\) by \(n_1=(L_1^{-1}\int N^2)^{1/2}\gtrsim d^{\nu/2}\). The unit argument on this fixed length gives \(\sup\|g/n_1\|_X\le C_{L_1}\). Smooth tests on compact interior \(j\) ranges are equicontinuous in time by the source bound and integration by parts. They are dense as dual tests, so extract a uniform weak limit \(u\), with strong uniform field convergence \(A/n_1\to Ou\). No comparable bound on a late phase derivative is needed. In particular, on any interior $j$ range the support stays away
-from $r=0$. The limit solves \(u_t=\mathcal L u\) since on each interior \(j\) range the change in the transport force tends uniformly to zero and \(\partial_w b\to-pw\) uniformly. The weak equation determines the free Duhamel equation there and hence on the full weighted space by exhaustion and boundedness of the source.
-
-The limit vanishes outside the occupied band by the exterior mass bound in (5) or the stellar convex defect for raw data (bounded by $Cd^2$ by (5) and the launch estimates), since \(d^2/n_1\to0\). For the mean, expand conserved joint height tests about \(b\) with error \(O(\|g\|_2^2)=O(d^2)\) on the physical box. The raw replacement uses the same equimeasurability and $\|f-b^\circ\|_2\lesssim d$. Divide by \(n_1\) and use convergence of the test derivatives to those at \(f_*\), first on interior \(j\) intervals. The strict height law gives \(\Pi_* u=0\). Also \(\int\|u\|_X^2\le C L_1\) with \(C\) independent of length. Multiply by a smooth cutoff supported inside the block equal to one on its middle half, with derivative bounded by \(C/L_1\). Apply the last frequency estimate to the time transform. The residual is the transform of the cutoff derivative times \(u\), also by testing on the adjoint domain. Plancherel bounds the mean field square on the middle half by \(C\epsilon+C_\epsilon'/L_1^2\).
-
-It follows by the central and exterior estimates, first choosing their tolerances, then \(\epsilon,L_1\) and then the launch threshold, that \textbf{every} such block has \(\int_{\rm middle}\mathcal A^2\le\gamma\int_{\rm block}N^2\) for prescribed small \(\gamma\). Tile the interior of any \([s,t]\) by these middle halves. The full blocks overlap at most twice a.e. Bounded density pays \(O(L_1)\) for the two end pieces. Integrate (16) and use (15) to obtain (2). On a box prefix lacking final slack, end the argument a fixed escape time earlier. Over that final fragment the equation for \(\nabla f\) in Cartesian coordinates and the radial bounded-density Hessian give \(K(t-\tau)\le e^{C\tau} K(t)\) for fixed \(\tau\). Short intervals are absorbed by the constant. Thus, fixed box first, either there is a finite exit or the full-future estimate holds. In particular $K^2\ge1$ absorbs the fixed end cost directly,
+\begin{proposition}[Block absorption and proof of Theorem~\ref{thm:main}]\label{prop:absorb}
+Assume \textup{(R)}. For every $\gamma>0$ there exist a block length $L_1>0$ and a smallness threshold $\delta_0>0$ such that on every time block of length $L_1$ contained in a box-confined trajectory (with fixed forward slack), $\int_{\rm middle}\mathcal A^2\,dt\le\gamma\int_{\rm block}N^2\,dt$. Tiling any confined interval $[s,t]$ yields \textup{(2)} and the scale-free form
 \[
  (1+C_L/2)(K(s)^2+K(t)^2)\ge c d^{2\alpha}(t-s),
  \qquad \alpha=\nu/2.\tag{19}
 \]
-This gives no proof of confinement.
+\end{proposition}
+\begin{proof}
+Translate hypothetical violating blocks of a fixed length \(L_1\) to \([0,L_1]\) along launches tending to zero. Normalize \(g\) by \(n_1=(L_1^{-1}\int N^2)^{1/2}\gtrsim d^{\nu/2}\). The unit argument on this fixed length gives \(\sup\|g/n_1\|_X\le C_{L_1}\). Smooth tests on compact interior \(j\) ranges are equicontinuous in time by the source bound and integration by parts. They are dense as dual tests, so extract a uniform weak limit \(u\), with strong uniform field convergence \(A/n_1\to Ou\). No comparable bound on a late phase derivative is needed. In particular, on any interior $j$ range the support stays away
+from $r=0$. The limit solves \(u_t=\mathcal L u\) since on each interior \(j\) range the change in the transport force tends uniformly to zero and \(\partial_w b\to-pw\) uniformly. The weak equation determines the free Duhamel equation there and hence on the full weighted space by exhaustion and boundedness of the source.
+
+The limit vanishes outside the occupied band by the exterior mass bound in (5) or the stellar convex defect for raw data (bounded by $Cd^2$ by (5) and the launch estimates), since \(d^2/n_1\to0\). For the mean, expand conserved joint height tests about \(b\) with error \(O(\|g\|_2^2)=O(d^2)\) on the physical box. The raw replacement uses the same equimeasurability and $\|f-b^\circ\|_2\lesssim d$. Divide by \(n_1\) and use convergence of the test derivatives to those at \(f_*\), first on interior \(j\) intervals. The strict height law gives \(\Pi_* u=0\). Also \(\int\|u\|_X^2\le C L_1\) with \(C\) independent of length. Multiply by a smooth cutoff supported inside the block equal to one on its middle half, with derivative bounded by \(C/L_1\). Apply Lemma~\ref{lem:modes} (18) to the time transform. The residual is the transform of the cutoff derivative times \(u\), also by testing on the adjoint domain. Plancherel bounds the mean field square on the middle half by \(C\epsilon+C_\epsilon'/L_1^2\).
+
+It follows by Lemma~\ref{lem:center}, first choosing the central and exterior tolerances, then \(\epsilon,L_1\) and then the launch threshold, that \textbf{every} such block has \(\int_{\rm middle}\mathcal A^2\le\gamma\int_{\rm block}N^2\) for prescribed small \(\gamma\). Tile the interior of any \([s,t]\) by these middle halves. The full blocks overlap at most twice a.e. Bounded density pays \(O(L_1)\) for the two end pieces. Integrate (16) and use (15) to obtain (2). On a box prefix lacking final slack, end the argument a fixed escape time earlier. Over that final fragment the equation for \(\nabla f\) in Cartesian coordinates and the radial bounded-density Hessian give \(K(t-\tau)\le e^{C\tau} K(t)\) for fixed \(\tau\). Short intervals are absorbed by the constant. Thus, fixed box first, either there is a finite exit or the full-future estimate holds. In particular $K^2\ge1$ absorbs the fixed end cost directly, giving (19). This completes the proof of Theorem~\ref{thm:main} for patch data (with canonical data treated in Section 7), and gives no proof of confinement.
+\end{proof}
 
 \section{A whole-star class and limits of the proof}
 
@@ -533,7 +615,7 @@ Consequently \(B=B_*\) exactly and we may take \(b=f_*, V=U_*\). The convex defe
 
 For example \(f_0(x,v)=f_*(x,v-\epsilon x)\) has \(d^2=\epsilon^2\int |x|^2 f_*\,dz/2>0\) and current \(\epsilon x\rho_*\). The stellar orbital mean of the perturbation cannot vanish since the integral against \(E_*\) is strictly positive. The data have a connected positivity set with compact closure. No future box is asserted for this example.
 
-\paragraph{Compositions.} The same argument also permits composing any of the turn-separated patch launches of Section 5 with such a deformation, provided the resulting launch and the original one are sufficiently small. The sorted law is unchanged. Use the \(C^4\) argument there at either benchmark (at 2 the second height derivative is merely bounded at the edge). Neither (6) nor any relation of \(d\) to the sizes is used. For (5) the initial joint Casimir errors are those of the undeformed patch data, and the initial stellar defect tends to zero. Choose a first defect level tending to zero sufficiently slowly to dominate both. For a stationary member the disk argument in Section 3 identifies the same equilibrium.
+\paragraph{Compositions.} The same argument also permits composing any of the turn-separated patch launches of Section 5 with such a deformation, provided the resulting launch and the original one are sufficiently small. The sorted law is unchanged. Use the \(C^4\) argument there at either index (at 2 the second height derivative is merely bounded at the edge). Neither (6) nor any relation of \(d\) to the sizes is used. For (5) the initial joint Casimir errors are those of the undeformed patch data, and the initial stellar defect tends to zero. Choose a first defect level tending to zero sufficiently slowly to dominate both. For a stationary member the disk argument in Section 3 identifies the same equilibrium.
 
 \subsection*{Annular superlevels}
 A relative ball of arbitrary means on a fixed patch is smaller than the full phase \(C^1\) ball. The latter need not have disk superlevels. For example on an interior range of \(j\)'s perturb the circular maximum on each plane by \(-C\epsilon^2\zeta(I_*/\epsilon^2)\) times a smooth \(j\) cutoff equal to one on a subinterval. Take \(\zeta(0)=1\), zero from 1 onwards, nonnegative and smooth, and \(C\) larger than the maximum local drop per unit action. The action is smooth and quadratic in distance to the circular minimum, so the Cartesian \(C^1\) change is \(O(\epsilon)\). A disjoint smooth bump of mass \(O(\epsilon^4)\) restores mass. All changes are interior. The original positivity set persists, but at intermediate heights a full ring surrounds an excluded center. If desired add a smaller odd bump away from this construction with nonzero ordinary current to ensure nonstationarity. Changing the reference well cannot turn an annulus into a disk by a diffeomorphism.
@@ -550,223 +632,36 @@ Here use a primitive \(C_y=\chi\) in (9), with \(C_j\) replacing \(d_c\chi\), an
 
 
 \appendix
-\section{Period derivatives and the large-index sign}
-In central units write $y=e_c-U_*$, $y(0)=1$, $n=k+3/2$,
-$M=-r^2y'$, $M'=r^2 y_+^n$, with $y'(0)=0$.
-These units follow by velocity integration and length rescaling.
-Both actions scale by the same factor. Here $M$ denotes enclosed
-mass or its terminal value. Locally $m$ denotes its logarithmic
-derivative, $a,b$ the squared turns, $A=2(E-U_*)$, $F=sA$,
-$P=F-j^2$ and $U=U_*$. The point $c$ maximizes $F$.
-Write
+\section{Period derivatives and vacuum extension}
+In central Lane--Emden units, the enthalpy $y=e_c-U_*$ satisfies
 \[
- g=M/r,\quad m=rM'/M,\quad t=-n r y'/y,\quad z=1/n,
- \quad w=(1-z)t,\quad \dot u=r\,du/dr.
+ y''+\frac{2}{r}y'=-y_+^n,\qquad y(0)=1,\quad y'(0)=0,\qquad
+ M=-r^2y',\quad M'=r^2y_+^n,
 \]
-Here $t$ denotes the density slope. On $0<r<R$ we have
-$0<m<3$ by strict decrease of $y^n$, and
-\setcounter{equation}{20}\begin{equation}
- \dot m=m(3-m-t),\qquad \dot t=t(m-1+zt),
- \qquad \dot g=(m-1)g.
-\end{equation}
-For any scalar $u(r)$ the dot now means the logarithmic
-radial derivative. The derivative with respect to $r$ of
-$r^3((y')^2/2+y^{n+1}/(n+1))+r^2yy'/2$
-is $(3/(n+1)-1/2)r^2 y^{n+1}>0$.
-Dividing the positive expression by $-r^2 y y'/2$
-gives $zt+2m/(n+1)>1$. Thus $\dot t>0$.
-For completeness, if $y$ stayed positive on the
-half-line then $M(r)\ge r^3 y(r)^n/3$ would imply
-$y(r)\le C r^{-2/(n-1)}$ for $r\ge 1$ by integrating
-$-y'\ge r y^n/3$. Integrating $M'$ would give
-$M(r)\le C(1+\log r+r^{(n-3)/(n-1)})$.
-Hence $r^3(y')^2=M^2/r$ and $r^3 y^{n+1}$ both
-tend to zero for $n<5$. This contradicts strict increase
-of the displayed expression, whose last term is negative.
-At the finite first zero $y'(R)=-M(R)/R^2<0$,
-so $t$ increases to infinity.
+with $n=k+3/2\in(5/2,5)$ and finite first zero $R>0$. Write $s=r^2$ and $B(s)=2sU_*(\sqrt s)$, with primes denoting $d/ds$. For any bound orbit of energy $E<0$ and angular momentum $j$, let $a\le b$ be the squared turning points and factor $P(s)=2Es-B(s)-j^2=(s-a)(b-s)Q(s)$ where $Q(s)=B[a,b,s]>0$ is the second divided difference.
 
-\begin{lemma}
-Along the entire open star,
-\begin{equation}
- t>\tfrac53(3-m),\qquad mt<5,\qquad
-          t m (m+6-w)+3(3-m)>0 .
-\end{equation}
-\end{lemma}
-\begin{proof}
-Set $d=3-m$ temporarily. The difference
-$X=t-5d/3$ solves
+We import three purely analytic facts established in \cite{F1} for all $1<k<7/2$ (and verify directly their extension into the Newton exterior $s>R^2$):
+\begin{enumerate}
+\item \emph{Fourth-derivative sign and strict increase of $T_E$ \cite[Sections~2--3]{F1}.} On the closed star $0\le s\le R^2$, $(sB)^{(4)}<0$ strictly (extending continuously across $s=R^2$ since $n>5/2$). In the vacuum exterior $s>R^2$, $B(s)=-2M\sqrt s$, so $(sB)^{(4)}(s)=-\frac{3}{8}Ms^{-5/2}<0$ persists strictly. By the simplex representation of divided differences, $(sQ)''<0$ on $[a,b]$ and hence $(sQ^{-3/2})''>0$, giving
 \[
- \dot X=(m-1-5m/3+z(t+5d/3))X+
-              (5d/3)d(5z-1)/3 .
+ T_E=\frac{4}{(b-a)^2}\int_a^b\sqrt{(s-a)(b-s)}\,(sQ^{-3/2})''\,ds>0
 \]
-The coefficient of $X$ tends to $-3$ at the center.
-Integrate from $\log r=-\infty$, where $X$ is bounded.
-The strict sign follows. Thus $m$ decreases strictly.
-
-Let $b_0=1/(n-1)\in(1/4,2/3)$ and $p=mw$. Then
+with a uniform positive margin on any compact negative energy band.
+\item \emph{Positive turn derivatives \cite[Section~3]{F1}.} Both on the star and in the Newton exterior, $B'''<0$ strictly; by the simplex representation of $Q(s)=B[a,b,s]$, the partial turn derivatives $\partial_a T$ and $\partial_b T$ are strictly positive with uniform lower bounds on any compact band.
+\item \emph{Circular limit and large-index sign reversal \cite[Section~6]{F1}.} At a circular orbit of squared radius $c$ ($F'(c)=0$, $F(s)=2Es-B(s)$), the derivative of $T$ with respect to $L=j^2$ at fixed energy is
 \[
-       \dot w=w(m-1+b_0w),\qquad \dot p=p(2-w).
+ T_L(E,F(c))=-\frac{\pi}{\sqrt2}\left.\frac{5(B'')^2-3B'B'''}{12(B')^{7/2}}\right|_{s=c}
 \]
-On $0<w\le2$ the upper barrier $m\le3-3w/4$
-holds. In fact $\dot{(m+3w/4)}$ on equality is
-$3w(1/4-b_0)(1-w/2)$, negative for $w<2$.
-The center expansion $m=3-nr^2/5+O(r^4)$,
-$w=(n-1)r^2/3+O(r^4)$ starts strictly below it.
-Consequently $p\le3$ by its maximum at two, giving
-$mt=(1+b_0)p<5$.
-
-The last inequality is immediate up to $w=6$.
-For larger $w$ use
-\begin{equation}
-   -\frac{d\log p}{dw}=\frac{w-2}{p-w+b_0w^2}
-               \ge \frac{w-2}{3-w+2w^2/3}\quad(w\ge2).
-\end{equation}
-On $[2,3]$ the last denominator is at most six
-and on $[3,6]$ at most $2w^2/3$. Integration gives
-\[
- p(6)\le 3\,2^{-3/2}e^{5/12}<13/8.
-\]
-For instance the exponential is bounded by summing
-through degree four and bounding the remaining series
-by a geometric tail of ratio $5/72$ after its first
-term. For $w\ge6$ the right side of (23)
-is at least $3/(2(w+2))$ by multiplication. Hence
-\[
- p(w)\le (13/8)\left(\frac8{w+2}\right)^{3/2},\quad
- p(w)(w-6+9/(5w))<27/5 .
-\]
-For the second bound replace $9/(5w)$ by $3/10$ and
-use $\max_{x>0}(x-a)/x^{3/2}=2/(3\sqrt{3a})$ at
-$a=77/10$. Thus $(5/3)p(w)(w-6)+3p(w)/w<9$.
-This proves the last inequality since $tm<(5/3)p$
-and $m=p/w$.
-\end{proof}
-
-\subsection*{The radial period increases in energy}
-In sections using $s$, a prime on a function of $s$
-denotes $d/ds$. Put $B(s)=2sU(\sqrt s)$, so that
-$f=B'-2E=-F'=g-A$. In particular
-\begin{equation}
- A'=-g/s,\quad f'=(1+m)g/(2s),\quad
- f''=-g(mt-m+3)/(4s^2).
-\end{equation}
-These show existence and uniqueness of $c$, since
-$F'(0)>0$ and $F'$ is negative where $A$ vanishes.
-One more derivative, using (21), gives
-\begin{equation}
-        (s B)^{(4)}=s f'''+4 f''
-      =-\frac g{8s^2}\{mt(m+6-w)+3(3-m)\}<0 .
-\end{equation}
-The sign extends strictly to $s=0$ by the central
-series and to $R^2$ by $m t^2\to0$. Here $n>5/2$
-suffices for four continuous derivatives through the
-surface, and the center is analytic in $s$.
-
-Use divided differences, with repeated nodes interpreted
-by continuity. Factor $P=D_0 Q$ where
-$D_0=(s-a)(b-s)$ and $Q=B[a,b,s]>0$.
-The identity
-\[
-     (sB)[a,b,s]=B[a,b]+sQ(s)
-\]
-and (25) give $(sQ)''<0$. Indeed the second
-divided difference is the integral of the second
-derivative at the barycentric argument over the
-standard simplex of area $1/2$. This follows by
-integrating the fundamental theorem of calculus twice.
-Differentiation in the last node inserts the square
-of its weight. Consequently
-\begin{equation}
-  (s Q^{-3/2})''=-\tfrac32 Q^{-5/2}(sQ)''
-                        +\tfrac{15}4 sQ^{-7/2}(Q')^2>0.
-\end{equation}
-We claim
-\begin{equation}
-       T_E=\frac4{(b-a)^2}\int_a^b
-                  \sqrt{D_0}\,(s Q^{-3/2})''\dd s .
-\end{equation}
-For simple turns differentiate the distribution
-$P_+^{-1/2}$, obtaining $-s P_+^{-3/2}$, with the
-power understood by continuation. To justify the
-calculation, use smooth cutoffs in a neighborhood of
-the turn interval and $P$ as a coordinate near
-each simple zero. Continue $u_+^\lambda$ past
-$\lambda=-1$ by subtracting the test value at zero
-on $0<u<1$ and adding its integral analytically.
-The remainder converges for $\Re\lambda>-2$.
-Both the chain rule and the factorization
-$P_+^\lambda=Q^\lambda (D_0)_+^\lambda$ then follow
-by continuation from positive exponents, locally
-in the parameters. Twice differentiating the positive
-square root in the same convention gives
-\[
-        ((D_0)_+^{1/2})''=-\tfrac14(b-a)^2(D_0)_+^{-3/2}.
-\]
-This also follows by first differentiating powers
-with exponent greater than two. Integration by parts
-proves (27), including the motion of both turns.
-The right side is a positive weighted average with
-total weight $\pi/2$ even as the turns coalesce.
-Together with (26) this proves the first
-sign with a positive margin for each fixed star.
-
-In vacuum $B=-2M\sqrt s$ so the strict sign persists.
-Also $B'''<0$ by the jet formula and central series, giving
-positive partial turn derivatives of $T$ by the simplex formula.
-
-\subsection*{Circular sign}
-Let $F_c=F(c)$ and let $X$ invert
-$\operatorname{sgn}(s-c)\sqrt{2(F_c-F)}$.
-Put $L=j^2$, $b_*=\sqrt{2(F_c-L)}$. At fixed $E$,
-\[
- T=\sqrt2\int_{-1}^1\frac{X'(b_* v)}{\sqrt{1-v^2}}\dd v,
- \qquad
- T_L(E,F_c)=-\frac{\pi}{\sqrt2}X'''(0).
-\]
-Here the second argument of $T$ denotes $L$.
-Reverting $u^2=2(F_c-F)$ to fourth order gives
-\[
- X'''(0)=\frac{5(f'')^2-3f'f'''}{12(f')^{7/2}}\bigg|_c .
-\]
-At the central limit
-$y=1-s/6+ns^2/120-n(8n-5)s^3/15120+O(s^4)$
-by the equation. Hence the numerator tends to
-$n(40-n)/1260>0$.
-
-At $E=e_0$ the circular relation gives $t=2n$.
-Inserting this into (24) and (25) yields
-\[
- \frac{16c^4}{m g^2}\big(5(f'')^2-3f'f'''\big)
- =6nm^2+(8n^2-14n+20)m-12n^2+60n-60 .
-\]
-For $n\ge4$ we have $w=2(n-1)\ge6$. Sharpen
-(23) using $b_0\le1/3$. With $D_1=3-w+w^2/3$
-we obtain
-\[
- -\frac{d\log p}{dw}\ge\frac{w-2}{D_1}
-             =\frac{3D_1'-1}{2D_1},\qquad
- \int_2^6\frac{\dd w}{D_1}
-  \le\frac37+\frac13+\frac3{13}+\frac3{19}<\frac65 .
-\]
-The sum uses the four left endpoints since $D_1$
-increases. Thus
-$p(6)\le 3(7/27)^{3/2}e^{3/5}<3/4$, using
-$e^{3/5}<11/6$ by the degree-four Taylor sum and
-the tail with ratio at most $1/10$ after its first term.
-Consequently $m=p/w<1/8$. The polynomial increases
-in $m$. At $m=1/8$ it decreases for $n\ge4$,
-starting at $-1/8$.
-This gives the opposite sign at the outer circle.
-Both signs persist into the interior by continuity.
+(here $B'=-F'$ at $s=c$ up to sign, and the numerator equals $S_{\rm Sch}$ of Appendix B). In particular, $T_L(E,F(c))<0$ whenever $S_{\rm Sch}(c)>0$, whereas for every $5/2\le k<7/2$, $T_L>0$ strictly near the outer cutoff circle $(e_c,j_*)$ (used only in the obstruction remark of Section 7).
+\end{enumerate}
 
 \section{Profile comparisons on the full energy band}
 \subsection*{Pairing and the index-two exterior}
-This subsection is specific to \(k=2\). Use \(s=r^2,\ e=E-e_c,\ Y_*(s)=e_c-U_*(\sqrt s),\ W=-2sY_*\), \(H=W''=(A_*+\rho)/2\), where \(A_*=U_*'(r)/r,\ \rho=(Y_*)_+^{7/2}\) in the units of the profile code. Here \(H\) denotes curvature and primes differentiate in \(s\). In vacuum \(Y_*=M(1/r-1/R)\), \(R\) the surface and \(M\) the mass in these units. Use the certified profile inputs \(H>0,\ H'<0\) and
+This subsection is specific to \(k=2\). Use \(s=r^2,\ e=E-e_c,\ Y_*(s)=e_c-U_*(\sqrt s),\ W=-2sY_*\), \(H=W''=(A_*+\rho)/2\), where \(A_*=U_*'(r)/r,\ \rho=(Y_*)_+^{7/2}\) in the central units of Appendix A. Here \(H\) denotes curvature and primes differentiate in \(s\). In vacuum \(Y_*=M(1/r-1/R)\), \(R\) the surface and \(M\) the mass in these units. Use the interval-verified inequalities \(H>0,\ H'<0\) and
 \[
- S=5H'^2-3HH''
+ S_{\rm Sch}=5H'^2-3HH''
 \]
-positive through \(r=5.55\), then changing sign once to negative before \(5.8\), remaining negative to \(R\) and zero thereafter. These are the index-two shape checks. The following extra interval comparisons are in the index diagnostic, using that same profile enclosure.
+positive through \(r=5.55\), then changing sign once to negative before \(5.8\), remaining negative to \(R\) and zero thereafter. These signs are verified by \texttt{profile\_arb.py}, and the further comparisons below by \texttt{index2.py} from the same enclosure of the profile. The expression $S_{\rm Sch}$ is the one in Schaaf's criterion for increasing periods \cite{Schaaf}.
 
 Let \(c\) be the squared radius at \(W'(c)=2e\), \(V=W(s)-W(c)-2e(s-c)\), \(t=V'(s)\), \(\xi=\operatorname{sgn}(t)\sqrt V\), \(s=z(\xi)\). Put
 \[
@@ -779,7 +674,7 @@ Thus \(2G_\lambda=((1+\lambda z)z')'\) in \(\xi\), with removable center values.
 \textbf{Very small exterior excess.} Write \(e(r)=W'(r^2)/2\), \(C\) for the radius of the cutoff circle. For \(0\le e\le .004\), \(C\le\sqrt c\le4.97\). The identity
 \[
  Z=t^4G'=6VH^2-2VtH'-3t^2H,\qquad
- (Z/H^{5/3})'=2VtS/(3H^{8/3})
+ (Z/H^{5/3})'=2VtS_{\rm Sch}/(3H^{8/3})
 \]
 shows that \(G\) increases up to \(c\) and on the right has at most one turn from increasing to decreasing. The furthest possible right radius is \(R_e=M/(M/R-e)\). With arguments in squared radius, the interval checks give
 \[
@@ -790,17 +685,17 @@ For the latter, \(t=M/R_e,\ V=2c(Y_*(c)+e)\) at \(R_e^2\). A right radius at lea
 \textbf{Right branch for \(e\ge .004\).} We prove \(G_\lambda'\ge0\). With \(Z_\lambda=t^4G_\lambda'=(1+\lambda s)Z+3\lambda t(t^2-2VH)\),
 \[
  Z_\lambda'-\frac{5H'}{3H}Z_\lambda=
- \frac{2Vt}{3H}\left[(1+\lambda s)S+
+ \frac{2Vt}{3H}\left[(1+\lambda s)S_{\rm Sch}+
              \frac{3\lambda H'}{2V}(2VH-5t^2)\right].
 \]
-For \(t>0\), \(t^2-2VH\ge0\) by differentiation. The bracket is at least \((1+\lambda s)S-9\lambda HH'\), positive by the shape sign or the interval check at \(\lambda=1/1125\). Where \(S<0\), positivity at this value implies positivity for every larger \(\lambda\) by affinity. The integrating factor and \(Z_\lambda(c)=0\) give the claim.
+For \(t>0\), \(t^2-2VH\ge0\) by differentiation. The bracket is at least \((1+\lambda s)S_{\rm Sch}-9\lambda HH'\), positive by the shape sign or the interval check at \(\lambda=1/1125\). Where \(S_{\rm Sch}<0\), positivity at this value implies positivity for every larger \(\lambda\) by affinity. The integrating factor and \(Z_\lambda(c)=0\) give the claim.
 
 \textbf{Left branch.} For \(e\le .026\), \(\sqrt c<5.55\), so \(G'\ge0\) on the left. Also \(G>0\) by \( (t^2-2VH)'=-2VH'\), so \(G_\lambda'=(1+\lambda s)G'+3\lambda G>0\). For larger \(e\) we give details to handle all centers, including those far out in vacuum.
 
 Take \(p_0=W'(s)\) and \(g(p_0)=H(s)^{1/3}\) as a function of slope. Then
 \[
  g'<0,\quad g'=\frac{H'}{3H^{5/3}},\quad
- \frac{g''}{-g'}=\frac{S}{3H^2H'} .
+ \frac{g''}{-g'}=\frac{S_{\rm Sch}}{3H^2H'} .
 \]
 For \(0\le u\le h=2e-p_0\) the estimate needed is
 \[
@@ -839,29 +734,29 @@ This is exactly the remaining sign for \(G_\lambda'\). The paired derivative arg
 For $e\le0$ take $\lambda=0$, with density exponent $n$.
 The identity for $Z$ shows that $G$ increases up to the center
 and then increases with at most one subsequent turn down.
-At $3/2$ the profile test gives $G(R^2)>G(c)$ for all such centers.
+At $3/2$ the script \texttt{profile\_arb.py} verifies $G(R^2)>G(c)$ for all such centers.
 At two this holds through center radius $4.45$. For larger centers
 monotonicity suffices up to right radius $5.55$. Farther out the
 left radius is below $4.23$ since
 $4.23^2(Y_*(4.23^2)+e)>5.55^2(Y_*(5.55^2)+e)$,
 checked at zero excess. Now use $G(R^2)>G(4.23^2)$.
 These comparisons give strict pairing for every noncollapsed
-orbit. Appendix A gives the strict circle limit since $S>0$
-through the cutoff center. Conversely $S<0$ near some exterior
+orbit. Appendix A gives the strict circle limit since $S_{\rm Sch}>0$
+through the cutoff center. Conversely $S_{\rm Sch}<0$ near some exterior
 circles really gives $T_{j^2}>0$ there. This motivates the exterior
 estimate allowing a positive derivative.
 
-\textbf{Additional exterior check at \(k=3/2\).} Use precisely the change of slope and the identities in the index-two calculation, which are differentiation identities independent of the index. In this paragraph \(s=r^2,\ e=E-e_c,\ Y=e_c-U_*,\ W=-2sY,\ H=W''=(A+Y_+^3)/2,\ A=U_*'/r,\ S=5H'^2-3HH''\). Write \(R_*,M\) for radius and mass, \(e(r)=W'(r^2)/2\), \(e(\sqrt c)=e\), \(V_1=W(s)-W(c)-2e(s-c)\), \(t=V_1'\). With \(G=(t^2-2V_1 H)/t^3,\ G_\lambda=(1+\lambda s)G+2\lambda V_1/t^2\), the comparison sufficient for \(T_j\le j\lambda T_E\) is that the right value of \(G_\lambda\) exceed the left at each equal \(V_1>0\). Indeed in \(\xi=\operatorname{sgn}(t)\sqrt{V_1}\), \(2G_\lambda=\partial_\xi((1+\lambda s)\partial_\xi s)\). Differentiate the paired period with factor \(1+\lambda s\) in \(j^2\) holding \(\lambda\) fixed. The \(s\)-weighted period has \(j^2\) derivative \(-T_E/2\) by the two derivatives of the integral of \(\sqrt{2es-W-j^2}\) between the turns.
+\textbf{Additional exterior check at \(k=3/2\).} Use precisely the change of slope and the identities in the index-two calculation, which are differentiation identities independent of the index. In this paragraph \(s=r^2,\ e=E-e_c,\ Y=e_c-U_*,\ W=-2sY,\ H=W''=(A+Y_+^3)/2,\ A=U_*'/r,\ S_{\rm Sch}=5H'^2-3HH''\). Write \(R_*,M\) for radius and mass, \(e(r)=W'(r^2)/2\), \(e(\sqrt c)=e\), \(V_1=W(s)-W(c)-2e(s-c)\), \(t=V_1'\). With \(G=(t^2-2V_1 H)/t^3,\ G_\lambda=(1+\lambda s)G+2\lambda V_1/t^2\), the comparison sufficient for \(T_j\le j\lambda T_E\) is that the right value of \(G_\lambda\) exceed the left at each equal \(V_1>0\). Indeed in \(\xi=\operatorname{sgn}(t)\sqrt{V_1}\), \(2G_\lambda=\partial_\xi((1+\lambda s)\partial_\xi s)\). Differentiate the paired period with factor \(1+\lambda s\) in \(j^2\) holding \(\lambda\) fixed. The \(s\)-weighted period has \(j^2\) derivative \(-T_E/2\) by the two derivatives of the integral of \(\sqrt{2es-W-j^2}\) between the turns.
 
-The profile enclosure plus the index diagnostic gives \(S>0\) through \(4.8\) in radius, then a single change to negative before the surface. Vacuum has \(S=0\). For \(0\le e\le .01\) one has \(\sqrt c<3.8\), and \(G((M/(M/R_*-e))^2)>G(c)=-H'(c)/(3H(c)^2)\). Since \((t^4G'/H^{5/3})'=2V_1tS/(3H^{8/3})\), the left side of the well has increasing \(G\) and the right at most one turn down. This proves the unweighted pairing.
+The scripts \texttt{profile\_arb.py} and \texttt{index150.py} verify \(S_{\rm Sch}>0\) through \(4.8\) in radius, then a single change to negative before the surface. Vacuum has \(S_{\rm Sch}=0\). For \(0\le e\le .01\) one has \(\sqrt c<3.8\), and \(G((M/(M/R_*-e))^2)>G(c)=-H'(c)/(3H(c)^2)\). Since \((t^4G'/H^{5/3})'=2V_1tS_{\rm Sch}/(3H^{8/3})\), the left side of the well has increasing \(G\) and the right at most one turn down. This proves the unweighted pairing.
 
-For \(e\ge .01\) use \(\lambda=2e/7\). On the right branch the preceding integrating factor for \(t^4G_\lambda'\) applies because \((350+s)S>9HH'\) where \(S<0\) by the check, and \(\lambda\ge1/350\). On the left \(G_\lambda'=(1+\lambda s)G'+3\lambda G\) is positive through centers of radius \(4.8\), covering \(e\le .08\). For larger \(e\), set \(p_0=W'(s)\), \(g(p_0)=H(s)^{1/3}\), \(B_1=\lambda/[H(s)(1+\lambda s)]\), \(h=2e-p_0\). It suffices that for \(0<u\le h\)
+For \(e\ge .01\) use \(\lambda=2e/7\). On the right branch the preceding integrating factor for \(t^4G_\lambda'\) applies because \((350+s)S_{\rm Sch}>9HH'\) where \(S_{\rm Sch}<0\) by the check, and \(\lambda\ge1/350\). On the left \(G_\lambda'=(1+\lambda s)G'+3\lambda G\) is positive through centers of radius \(4.8\), covering \(e\le .08\). For larger \(e\), set \(p_0=W'(s)\), \(g(p_0)=H(s)^{1/3}\), \(B_1=\lambda/[H(s)(1+\lambda s)]\), \(h=2e-p_0\). It suffices that for \(0<u\le h\)
 \[
  \frac1u\int_0^u -g'(p_0+v)\,dv\ \ge\ \frac{-g'(p_0)}{1+B_1u}.
 \]
 Indeed integrate \(g^{-3}\) with weight \(h-u\) as in (20) to obtain \(G'/G\ge-3\lambda/(1+\lambda s)\).
 
-Here \(-g'\) increases then decreases to \((2/M)^{2/3}/2\), as \(g''/(-g')=S/(3H^2H')\). For \(r\le3.6\) its value is below this limit. For \(r\ge3.6\), \(H(1+\lambda s)\) decreases by the log derivative calculation above with \(3sA/Y>3\) in the interior. On \(3.6\le r\le4.3\), \(B_1>.60\). The integrand divided by \(-g'(p_0)\) is at least 1 for the first .055 of slope advance, then at least .90 throughout, by the values at \(4.3,4.8\) and in vacuum. For \(u\ge .055\), \((.90+.0055/u)(1+.60u)>1\) by the arithmetic-geometric mean. Beyond \(4.3\), \(h<1/2,\ g''/(-g')\le1.56\), and \(1+B_1/2>\exp(.39)\). Jensen's inequality and convexity of the exponential give the result on this last range. This proves (3) on the full band at the second benchmark.
+Here \(-g'\) increases then decreases to \((2/M)^{2/3}/2\), as \(g''/(-g')=S_{\rm Sch}/(3H^2H')\). For \(r\le3.6\) its value is below this limit. For \(r\ge3.6\), \(H(1+\lambda s)\) decreases by the log derivative calculation above with \(3sA/Y>3\) in the interior. On \(3.6\le r\le4.3\), \(B_1>.60\). The integrand divided by \(-g'(p_0)\) is at least 1 for the first .055 of slope advance, then at least .90 throughout, by the values at \(4.3,4.8\) and in vacuum. For \(u\ge .055\), \((.90+.0055/u)(1+.60u)>1\) by the arithmetic-geometric mean. Beyond \(4.3\), \(h<1/2,\ g''/(-g')\le1.56\), and \(1+B_1/2>\exp(.39)\). Jensen's inequality and convexity of the exponential give the result on this last range. This proves (3) on the full band at $k=3/2$.
 
 
 \subsection*{Interval protocol}
@@ -879,11 +774,32 @@ $12y^n(-w/w')$. Monotonicity encloses the first zero and bisection
 of $y+(ry)'$ encloses the cutoff center. The central ball average
 $A=\int_0^1 u^2 y(ru)^n\,du$ gives factors $1/5,1/7$ for the
 first two squared-radius derivatives against uniform density bounds.
-Away from zero the sign test uses $16s^2 S/(A y^{n-2})$,
+Away from zero the sign test uses $16s^2 S_{\rm Sch}/(A y^{n-2})$,
 expanded before evaluating at the surface. The code bisects intervals
 until strict signs hold, checking a negative derivative across the
 switch. These checks concern the stellar profile alone.
 
 \section*{Acknowledgments and Companion Note}
-The trajectory and energy-period calculations in Appendix A adapt the companion purely analytic preprint on the twist of the stellar frequency map. The occupied comparison and profile integrator accompany the companion radial mode-stability study. This manuscript and its diagnostic scripts were developed with AI assistance for mathematical exploration, proof drafting, symbolic checks, and exposition, and have not yet received independent human referee review.
+The trajectory and energy-period results summarized in Appendix A are taken from \cite{F1}. The occupied comparison and profile integrator were also used in separate work on hypothesis (R). This manuscript and its diagnostic scripts were developed with AI assistance for mathematical exploration, proof drafting, symbolic checks, and exposition, and have not yet received independent human referee review.
+
+\begin{thebibliography}{99}
+\bibitem{Batt} J.~Batt, \emph{Global symmetric solutions of the initial value problem of stellar dynamics}, J. Differential Equations \textbf{25} (1977), 342--364.
+\bibitem{DEJ} T.~D. Drivas, T.~M. Elgindi, and I.-J. Jeong, \emph{Twisting in Hamiltonian flows and perfect fluids}, Invent. Math. \textbf{238} (2024), 331--370.
+\bibitem{F1} M.~Flanagan, \emph{Twist of the stellar frequency map for isotropic Lane--Emden equilibria}, preprint (2026), available at \url{https://github.com/mfflanag1/stellar-twist}.
+\bibitem{GR} Y.~Guo and G.~Rein, \emph{A non-variational approach to nonlinear stability in stellar dynamics applied to the King model}, Comm. Math. Phys. \textbf{271} (2007), 489--509.
+\bibitem{HRS} M.~Had\v{z}i\'c, G.~Rein, and C.~Straub, \emph{On the existence of linearly oscillating galaxies}, Arch. Ration. Mech. Anal. \textbf{243} (2022), 611--696.
+\bibitem{HRSS} M.~Had\v{z}i\'c, G.~Rein, M.~Schrecker, and C.~Straub, \emph{Damping versus oscillations for a gravitational Vlasov--Poisson system}, Arch. Ration. Mech. Anal. \textbf{249} (2025), Paper No.~45.
+\bibitem{KS} H.~E. Kandrup and J.~F. Sygnet, \emph{A simple proof of dynamical stability for a class of spherical clusters}, Astrophys. J. \textbf{298} (1985), 27.
+\bibitem{Kunze} M.~Kunze, \emph{A Birman--Schwinger principle in galactic dynamics}, Progress in Mathematical Physics \textbf{77}, Birkh\"auser, Cham, 2021.
+\bibitem{LMR1} M.~Lemou, F.~M\'ehats, and P.~Rapha\"el, \emph{A new variational approach to the stability of gravitational systems}, Comm. Math. Phys. \textbf{302} (2011), 161--224.
+\bibitem{LMR2} M.~Lemou, F.~M\'ehats, and P.~Rapha\"el, \emph{Orbital stability of spherical galactic models}, Invent. Math. \textbf{187} (2012), 145--194.
+\bibitem{LP} P.-L. Lions and B.~Perthame, \emph{Propagation of moments and regularity for the 3-dimensional Vlasov--Poisson system}, Invent. Math. \textbf{105} (1991), 415--430.
+\bibitem{MRV} M.~Moreno, P.~Rioseco, and H.~Van Den Bosch, \emph{Spectrum of the linearized Vlasov--Poisson equation around steady states from galactic dynamics}, J. Math. Phys. \textbf{67} (2026), 091501.
+\bibitem{Pf} K.~Pfaffelmoser, \emph{Global classical solutions of the Vlasov--Poisson system in three dimensions for general initial data}, J. Differential Equations \textbf{95} (1992), 281--303.
+\bibitem{Schaaf} R.~Schaaf, \emph{A class of Hamiltonian systems with increasing periods}, J. Reine Angew. Math. \textbf{363} (1985), 96--109.
+\bibitem{Schaeffer} J.~Schaeffer, \emph{Global existence of smooth solutions to the Vlasov--Poisson system in three dimensions}, Comm. Partial Differential Equations \textbf{16} (1991), 1313--1335.
+\bibitem{Straub} C.~Straub, \emph{Numerical experiments on stationary, oscillating, and damped spherical galaxy models}, Phys. D \textbf{470} (2024), 134351.
+\bibitem{Tae} S.~Tae, \emph{Twisting in one-dimensional periodic Vlasov--Poisson system}, preprint (2024), arXiv:2412.16492.
+\bibitem{Tae2} S.~Tae, \emph{Gradient growth for Vlasov--Poisson in background charge distributed by desingularized Dirac delta}, preprint (2026), arXiv:2609.14887.
+\end{thebibliography}
 \end{document}

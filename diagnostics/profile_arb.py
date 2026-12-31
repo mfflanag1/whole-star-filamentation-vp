@@ -200,7 +200,7 @@ class Profile:
             q,
             "A",
             self.A(C),
-            "dipole edge (benchmarks)",
+            "dipole edge",
             self.A(C).sqrt() * (q - 1),
         )
         lo, hi = {101: ("4.2", "4.5"), 150: ("4.7", "5.1"), 200: ("5.55", "5.8")}[
