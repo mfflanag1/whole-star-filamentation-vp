@@ -84,8 +84,9 @@ in Appendix B and are verified there, for $k=2$ and $k=3/2$, by interval arithme
 $L^2(p^{-1}dz)$ space the operator $-D_*-pD_*O$, $D_*=D_{U_*}$,
 has no eigenvalue $i\xi$ for real $\xi\ne0$ on the domain
 $D_*u\in L^2(p^{-1}dz)$ in the flow sense.
-Hypothesis (R) is not proved here, and we know of no published proof. It is consistent with the
-computations in \cite[Section~4]{Straub}, which found full damping of spherical perturbations for
+Hypothesis (R) is not proved here. A companion draft gives a computer-assisted proof for $k=2$ and
+$k=3/2$ \cite[Theorem~1.1]{F2}; it has not been refereed, and we do not rely on it. The hypothesis is
+also consistent with the computations in \cite[Section~4]{Straub}, which found full damping of spherical perturbations for
 $1.3\le k\le3$ and no eigenvalue embedded in the essential spectrum. The qualitative middle-half
 argument in Section 6 avoids any global $L^2$-in-time linear observation estimate entirely. In
 particular we never assume
@@ -779,12 +780,13 @@ until strict signs hold, checking a negative derivative across the
 switch. These checks concern the stellar profile alone.
 
 \section*{Acknowledgments and Companion Note}
-The trajectory and energy-period results summarized in Appendix A are taken from \cite{F1}. The occupied comparison and profile integrator were also used in separate work on hypothesis (R). This manuscript and its diagnostic scripts were developed with AI assistance for mathematical exploration, proof drafting, symbolic checks, and exposition, and have not yet received independent human referee review.
+The trajectory and energy-period results summarized in Appendix A are taken from \cite{F1}. The occupied comparison and profile integrator are also used in the companion draft on hypothesis (R) \cite{F2}. This manuscript and its diagnostic scripts were developed with AI assistance for mathematical exploration, proof drafting, symbolic checks, and exposition, and have not yet received independent human referee review.
 
 \begin{thebibliography}{99}
 \bibitem{Batt} J.~Batt, \emph{Global symmetric solutions of the initial value problem of stellar dynamics}, J. Differential Equations \textbf{25} (1977), 342--364.
 \bibitem{DEJ} T.~D. Drivas, T.~M. Elgindi, and I.-J. Jeong, \emph{Twisting in Hamiltonian flows and perfect fluids}, Invent. Math. \textbf{238} (2024), 331--370.
 \bibitem{F1} M.~Flanagan, \emph{Twist of the stellar frequency map for isotropic Lane--Emden equilibria}, preprint (2026), available at \url{https://github.com/mfflanag1/stellar-twist}.
+\bibitem{F2} M.~Flanagan, \emph{Radial exclusion in two compact Lane--Emden stars}, computer-assisted research draft (2026), available in the folder \path{packages/radial_embedded_exclusion} of \url{https://github.com/mfflanag1/all-degree-mode-stability-vp}.
 \bibitem{GR} Y.~Guo and G.~Rein, \emph{A non-variational approach to nonlinear stability in stellar dynamics applied to the King model}, Comm. Math. Phys. \textbf{271} (2007), 489--509.
 \bibitem{HRS} M.~Had\v{z}i\'c, G.~Rein, and C.~Straub, \emph{On the existence of linearly oscillating galaxies}, Arch. Ration. Mech. Anal. \textbf{243} (2022), 611--696.
 \bibitem{HRSS} M.~Had\v{z}i\'c, G.~Rein, M.~Schrecker, and C.~Straub, \emph{Damping versus oscillations for a gravitational Vlasov--Poisson system}, Arch. Ration. Mech. Anal. \textbf{249} (2025), Paper No.~45.

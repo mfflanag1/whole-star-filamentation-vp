@@ -4,6 +4,7 @@
 \usepackage[margin=0.95in]{geometry}
 \usepackage{enumitem}
 \usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
@@ -21,7 +22,7 @@
 For classical spherical perturbations of compact isotropic Lane--Emden polytropes $f_* = a_*(e_c - E_*)_+^k$ ($k \in \{3/2, 2\}$ and a geometric neighborhood $1.95 \le k \le 2.05$, with \textbf{no external central point mass}), \textbf{Theorem 1} establishes an \emph{all-time ($t \to \infty$) exit-or-filamentation dichotomy}:
 
 \begin{quote}
-Assuming the single unproved radial spectral exclusion hypothesis \texttt{(R)} (no nonzero real eigenfrequency $i\xi$ for $-D_* - pD_*O$ on $L^2(p^{-1}dz)$), while the 1D Lane--Emden profile inequalities (Appendix B) are verified by interval arithmetic in \texttt{diagnostics/profile\_arb.py}, \texttt{index2.py}, and \texttt{index150.py}, every small nonstationary datum $f_0$ in the covered classes either \textbf{exits a fixed compact phase box $\mathcal B$ in finite time} or satisfies
+Assuming one radial spectral exclusion hypothesis \texttt{(R)} that the manuscript does not prove (no nonzero real eigenfrequency $i\xi$ for $-D_* - pD_*O$ on $L^2(p^{-1}dz)$), while the 1D Lane--Emden profile inequalities (Appendix B) are verified by interval arithmetic in \texttt{diagnostics/profile\_arb.py}, \texttt{index2.py}, and \texttt{index150.py}, every small nonstationary datum $f_0$ in the covered classes either \textbf{exits a fixed compact phase box $\mathcal B$ in finite time} or satisfies
 \begin{align*}
 K(s)^2 + K(t)^2 &\ge c\,d^\nu(t-s) - C \qquad (0 \le s \le t),\\
 \|\nabla_{x,v} f(t)\|_\infty &\ge c'\,d^{\nu/2}\sqrt{t} \qquad (t \ge C' d^{-\nu}),
@@ -78,7 +79,7 @@ Apps.\ A--B & 1D Lane--Emden signs & Analytic period-derivative formulas + inter
   Verify that differentiating the two material area primitives in $j$ produces the positive coercive shear term $N^2$ without losing control at $j = 0$ (handled by the companion functional on radial trajectories), and that for whole-star canonical deformations $f_0 = f_* \circ \Phi^{-1}$ (Section 7) the descended radial-plane maps preserve $dr\,dw$, disk superlevels, and the exact sorted law $B = B_*$.
 
   \item \textbf{1D Lane--Emden profile inequalities (Appendices A--B \& \texttt{diagnostics/}):}
-  Verify that the exterior comparison and occupied-band pairing inequalities in Appendix B match the exact interval checks run in \texttt{diagnostics/profile\_arb.py}, \texttt{index2.py}, and \texttt{index150.py}. Hypothesis \texttt{(R)} is not proved in the manuscript and is stated explicitly as a conditional spectral assumption (consistent with Straub's numerical evidence).
+  Verify that the exterior comparison and occupied-band pairing inequalities in Appendix B match the exact interval checks run in \texttt{diagnostics/profile\_arb.py}, \texttt{index2.py}, and \texttt{index150.py}. Hypothesis \texttt{(R)} is not proved in the manuscript and is stated explicitly as a conditional spectral assumption (consistent with Straub's numerical evidence). A companion draft gives a computer-assisted proof for $k=3/2$ and $k=2$: \emph{Radial exclusion in two compact Lane--Emden stars}, Theorem~1.1, in the folder \path{packages/radial_embedded_exclusion} of \url{https://github.com/mfflanag1/all-degree-mode-stability-vp}. It has not been refereed, and the manuscript does not rely on it.
 \end{enumerate}
 
 \section*{4. Reproducing the Companion 1D Profile Diagnostics}
