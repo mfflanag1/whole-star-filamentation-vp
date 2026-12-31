@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this manuscript or diagnostic scripts, please cite it as below."
-title: "All-time whole-star filamentation in self-gravitating polytropes"
+title: "A conditional exit-or-filamentation alternative for spherical perturbations of isotropic polytropes"
 authors:
   - family-names: "Flanagan"
     given-names: "Max"
-date-released: "2026-12-20"
+date-released: "2026-12-31"
 keywords:
   - gravitational Vlasov-Poisson
   - filamentation
