@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or diagnostic scripts, please cite it as below."
+title: "All-time whole-star filamentation in self-gravitating polytropes"
+authors:
+  - family-names: "Flanagan"
+    given-names: "Max"
+date-released: "2026-12-20"
+keywords:
+  - gravitational Vlasov-Poisson
+  - filamentation
+  - isotropic polytropes
+  - Lane-Emden equilibria
+  - phase mixing

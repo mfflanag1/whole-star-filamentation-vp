@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathrsfs,microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+
+\title{\textbf{Referee Roadmap \& Verification Guide}\\[4pt]
+\large Companion to \emph{All-Time Whole-Star Filamentation in Self-Gravitating Polytropes}}
+\author{Max Flanagan}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section*{1. Core Result \& Exact Scope (What Is Proved vs.\ Left Open)}
+For classical spherical perturbations of compact isotropic Lane--Emden polytropes $f_* = a_*(e_c - E_*)_+^k$ ($k \in \{3/2, 2\}$ and a geometric neighborhood $1.95 \le k \le 2.05$, with \textbf{no external central point mass}), \textbf{Theorem 1} establishes an \emph{all-time ($t \to \infty$) exit-or-filamentation dichotomy}:
+
+\begin{quote}
+Assuming (i) the explicit 1D Lane--Emden profile inequalities (Appendices A--B, checked in \texttt{diagnostics/profile\_arb.py}) and (ii) radial spectral exclusion \texttt{(R)} (no nonzero real eigenfrequency $i\xi$ for $-D_* - pD_*O$ on $L^2(p^{-1}dz)$), every nonstationary launch $f_0$ in the covered classes either \textbf{exits a fixed compact phase box in finite time} or satisfies
+\begin{align*}
+K(s)^2 + K(t)^2 &\ge c\,d^\nu(t-s) - C \qquad (0 \le s \le t),\\
+\|\nabla_{x,v} f(t)\|_\infty &\ge c'\,d^{\nu/2}\sqrt{t} \qquad (t \ge C' d^{-\nu}),
+\end{align*}
+where $K(t) = 1 + \|\nabla_{x,v} f(t)\|_\infty$, $d^2 = \mathscr E(f_0) - \mathscr E(b) > 0$ is the energy excess above the nearby sorted equilibrium $b$, and $\nu/2 = 23/20$ at $k = 2$ ($\nu/2 = 41/36$ at $k = 3/2$).
+\end{quote}
+
+\noindent\textbf{Covered launch classes:}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Whole-star canonical deformations (Section 7, both $k=2$ and $k=3/2$):} all small $C^1$ spherical symplectic rearrangements $f_0 = f_* \circ \Phi^{-1}$ of the entire star, with \textbf{no} patch, orbital-mean, or relative-size restriction.
+  \item \emph{Arbitrary-mean patches at $k=2$ (and $1.95 \le k \le 2.05$):} all nonstationary equal-mass $C^1$-small perturbations supported on any fixed compact regular occupied patch.
+  \item \emph{Patch classes at $k=3/2$:} all raw ($\Pi_* h_0 = 0$) data, all nonstationary patches avoiding the cutoff-circle radius, or arbitrary patches with $\delta^4 \le d$.
+\end{itemize}
+
+\noindent\textbf{Explicitly left open (do not over-read):}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{All-time box confinement:} Theorem 1 does not prove that small launches remain inside the prescribed phase box for all $t \ge 0$; it proves the sharp dichotomy ``either finite-time box exit or universal $\sqrt{t}$ filamentation.''
+  \item \emph{Force convergence vs.\ recurrence:} Growth of $\|\nabla_{x,v} f(t)\|_\infty$ rules out uniformly bounded late gradients (hence rules out $C^1$-bounded eternal nonstationary oscillations inside the box), while leaving convergence of the gravitational force $U_f(t)$ open.
+  \item \emph{Annular superlevels \& $k \ge 5/2$:} Section 7 explicitly constructs $C^1$-small perturbations with annular superlevels outside the disk-superlevel class, and proves an obstruction to any pointwise weight proof for $5/2 \le k < 7/2$ where $T_{j^2} > 0$ near the outer circular orbit.
+\end{enumerate}
+
+\section*{2. Proof Architecture (Section Dependency Map)}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.15\textwidth}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\toprule
+\textbf{Section} & \textbf{Main Object} & \textbf{Role in Proof} \\
+\midrule
+Sec.\ 2 & Stellar geometry (3) & Establishes $b_{1*}, v_{1*} \asymp 1$, $1/2 \le d_c \le 1$, and interior/exterior weighted twist signs from Appendices A--B. \\
+Sec.\ 3 & Sorted equilibrium $b, V$ & Sorts heights at each $j$ in $(r,w)$-area to build $b = B(I_V(E_V,j),j)$, proving uniqueness, $d^2 > 0$, and coercive defect control along the flow. \\
+Sec.\ 4 & Material commutator $\mathcal Q$ & Differentiates two material area primitives in $j$ to get $|\mathcal Q| \le CK^2$ and $\mathcal Q' \ge cN^2 - C\mathcal A^2$, with a second radial-axis functional absorbing the $j=0$ boundary term. \\
+Sec.\ 5 & Reference shift $U_* \to V$ & Transfers free-transport bounds from the stellar potential $U_*$ to the sorted well $V$ (exact at $V = U_*$ for canonical data). \\
+Sec.\ 6 & Middle-half absorption & Proves $N^2 \gtrsim d^\nu$ (15), upgrades \texttt{(R)} to the larger weighted space $X$ (18), and uses compactness + Plancherel on translated length-$L_1$ blocks to absorb $\int_{\mathrm{mid}} \mathcal A^2 \le \gamma \int_{\mathrm{block}} N^2$ \textbf{without} any global $L^2_t$ linear observation estimate. \\
+Sec.\ 7 & Whole-star class & Removes all patch/mean hypotheses for $f_0 = f_* \circ \Phi^{-1}$ (exact $B = B_*$, $b = f_*$) and documents the annular-superlevel and $k \ge 5/2$ obstructions. \\
+Apps.\ A--B & 1D Lane--Emden signs & Analytic period-derivative formulas + interval-arithmetic profile comparisons (\texttt{diagnostics/profile\_arb.py}). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{3. Top 5 Technical Checkpoints for a Skeptical Referee}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+  \item \textbf{Weighted space $X$ and extension of \texttt{(R)} (Section 6, eqs.\ (17)--(18)):}
+  Check that every eigenfunction $u \in X = L^2((jm)^\beta dr\,dw\,dj)$ ($\beta = 0$ near $k=2$, $\beta = 1/8$ at $k=3/2$) of $\mathcal L = -D_* - pD_*O$ at $-i\xi$ ($\xi \neq 0$) automatically lies in the occupied energy domain $L^2(p^{-1}dz)$ with $D_* u \in L^2(p^{-1}dz)$, especially at the two degenerate corners: circular-cutoff ($j \to j_*$) and radial-cutoff ($j \to 0$). Verify that the Hölder bound $|Z_n(I) - Z_n(I')| \le C j^{-\beta/2} |\sqrt I - \sqrt{I'}|$ integrates across both corners for $k \ge 3/2$.
+
+  \item \textbf{Center singularity ($r \to 0$) via time integration (Section 6, ``Time integration near the center''):}
+  Check the dyadic shell split $r \in [l/2, l]$ at speed $\sigma = l^{1/4}$: the slow velocity fiber costs $C l^{-\beta}\sigma^{4-\beta} N^2$, and the fast visiting-time bound $O(l/\sigma^2)$ per unit interval costs $C l^{-\beta} l \sigma^{-2} \int_J N^2$. Both exponents in $l$ are strictly positive for $\beta \in \{0, 1/8\}$, making the central contribution to $\int_J \mathcal A^2$ arbitrarily small.
+
+  \item \textbf{Uniform absorption without a global $L^2_t$ linear bound (Section 6, ``Uniform absorption''):}
+  Notice the key technical device: rather than assuming $\int_{\mathbb R} \|Oe^{t\mathcal L} u\|^2 dt \lesssim \|u\|_2^2$, the proof normalizes hypothetical violating blocks of fixed length $L_1$ by $n_1 = (L_1^{-1}\int N^2)^{1/2} \gtrsim d^{\nu/2}$, extracts a weak limit solving $u_t = \mathcal L u$ on $[0, L_1]$, confirms $\Pi_* u = 0$ using $d^2/n_1 \to 0$ (since $\nu/2 < 2$!), and applies Plancherel with a smooth middle-half cutoff (derivative $O(1/L_1)$) to eq.\ (18). Check carefully that $\nu/2 < 2$ holds at both $k=2$ ($23/20 < 2$) and $k=3/2$ ($41/36 < 2$) so that $O(d^2)$ Casimir/exterior errors vanish upon dividing by $n_1$.
+
+  \item \textbf{Boundary term at $j = 0$ and material-contour topology (Sections 4 \& 7):}
+  Verify that differentiating the two material area primitives in $j$ produces the positive coercive shear term $N^2$ without losing control at $j = 0$ (handled by the companion functional on radial trajectories), and that for whole-star canonical deformations $f_0 = f_* \circ \Phi^{-1}$ (Section 7) the descended radial-plane maps preserve $dr\,dw$, disk superlevels, and the exact sorted law $B = B_*$.
+
+  \item \textbf{1D Lane--Emden profile inequalities (Appendices A--B \& \texttt{diagnostics/}):}
+  Verify that the exterior comparison and occupied-band pairing inequalities in Appendix B match the exact interval checks run in \texttt{diagnostics/profile\_arb.py}, \texttt{index2.py}, and \texttt{index150.py}. All radial spectral exclusion inputs \texttt{(R)} are cleanly separated and treated in the companion mode-stability repository.
+\end{enumerate}
+
+\section*{4. Reproducing the Companion 1D Profile Diagnostics}
+\begin{verbatim}
+cd diagnostics
+python3 profile_arb.py
+python3 index2.py && python3 index150.py
+\end{verbatim}
+
+\noindent\textbf{Disclosure:} The proofs and diagnostic scripts were developed extensively with AI systems (Claude, Codex, and Gemini) and cross-checked across three model families. No human mathematician has refereed them yet.
+\end{document}
